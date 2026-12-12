@@ -93,12 +93,12 @@ function openRichEditModal(title, fields, onSubmit, validator) {
 
             const icon = document.createElement('span');
             icon.className = 'icon';
-            icon.textContent = '📁';
+            icon.innerHTML = uiIcon('file');
             dropZone.appendChild(icon);
 
             const text = document.createElement('p');
             text.id = 'modal_field_' + field.key + '_text';
-            text.textContent = field.valueName ? `📄 ${field.valueName}` : 'גרור ושחרר קובץ כאן או לחץ לבחירה';
+            text.textContent = field.valueName ? field.valueName : 'גרור ושחרר קובץ כאן או לחץ לבחירה';
             dropZone.appendChild(text);
 
             const hiddenInput = document.createElement('input');
@@ -136,7 +136,7 @@ function openRichEditModal(title, fields, onSubmit, validator) {
                 reader.onload = (e) => {
                     base64Input.value = e.target.result;
                     nameInput.value = file.name;
-                    text.textContent = `📄 ${file.name} (נטען)`;
+                    text.textContent = `${file.name} (נטען)`;
                     logDebug('File loaded for modal upload: ' + file.name, 'info');
                 };
                 reader.readAsDataURL(file);
@@ -257,7 +257,7 @@ function closeMsdsPreviewModal(event, force = false) {
 // ============ TRANSLATIONS ============
 const translations = {
     he: {
-        firebaseBadge: "Firebase Realtime Database 🔥",
+        firebaseBadge: "Firebase Realtime Database",
         subtitle: "מלאי, ציוד והזמנות של המעבדה במקום אחד",
         infoTitle: "ניהול מעבדה",
         infoSubtext: "כל הכלים במקום אחד, מציגים פעילות בזמן אמת ומאפשרים החלטות מהירות.",
@@ -278,7 +278,7 @@ const translations = {
         loginSubtitle: "מערכת ניהול מעבדות מסונכרנת",
         adminLogin: "כניסה לניהול",
         backToLab: "חזרה למעבדה",
-        adminAccess: "🔐 כניסת אדמין",
+        adminAccess: "כניסת אדמין",
         username: "שם משתמש",
         password: "סיסמה",
         loginBtn: "כניסה",
@@ -286,23 +286,23 @@ const translations = {
         exitLab: "יציאה מהמעבדה",
         refresh: "רענן",
         siteTitle: "BIOLAB - מערכת ניהול מעבדות",
-        dashboard: "🏠 לוח בקרה",
-        experiments: "🧪 ניסויים",
-        inventory: "📦 מלאי",
-        orders: "🚚 הזמנות",
-        equipment: "⚙️ ציוד",
-        schedules: "📅 לוחות זמנים",
-        maintenance: "🔧 אחזקה",
+        dashboard: "לוח בקרה",
+        experiments: "ניסויים",
+        inventory: "מלאי",
+        orders: "הזמנות",
+        equipment: "ציוד",
+        schedules: "לוחות זמנים",
+        maintenance: "אחזקה",
         safety: "⚠️ בטיחות",
-        finances: "💰 כספים",
-        adminPanel: "👑 פאנל ניהול",
-        settings: "⚙️ הגדרות",
+        finances: "כספים",
+        adminPanel: "פאנל ניהול",
+        settings: "הגדרות",
         add: "הוסף",
         edit: "ערוך",
         delete: "מחק",
         save: "שמור",
         cancel: "ביטול",
-        msds: "📄 MSDS",
+        msds: "MSDS",
         uploadMsds: "העלה קובץ MSDS",
         viewMsds: "צפה ב-MSDS",
         view: "צפה",
@@ -365,31 +365,31 @@ const translations = {
         records: "רשומות",
         users: "משתמשים",
         reports: "דוחות",
-        calendar: "📅 ספר יום",
-        personalBook: "👤 יומן אישי",
-        labBook: "🧪 יומן מעבדה",
-        labUsers: "👥 ניהול משתמשי מעבדה",
-        priceQuotes: "💵 הצעות מחיר",
-        wishList: "✨ רשימת משאלות",
-        shoppingList: "🛒 רשימת קניות",
-        shoppingListItems: "🛍️ מוצרים לקנייה",
-        equipmentUsage: "📊 שימוש בציוד",
-        exportData: "📥 ייצוא נתונים",
+        calendar: "ספר יום",
+        personalBook: "יומן אישי",
+        labBook: "יומן מעבדה",
+        labUsers: "ניהול משתמשי מעבדה",
+        priceQuotes: "הצעות מחיר",
+        wishList: "רשימת משאלות",
+        shoppingList: "רשימת קניות",
+        shoppingListItems: "מוצרים לקנייה",
+        equipmentUsage: "שימוש בציוד",
+        exportData: "ייצוא נתונים",
         enterUsername: "הכנס שם משתמש",
         enterPassword: "הכנס סיסמה",
         refreshData: "רענן נתונים",
         toggleMode: "החלף מצב",
         debugPanel: "פאנל דיבוג",
-        debugConsole: "🐛 מסוף דיבאג",
-        adminPanel: "👑 פאנל ניהול",
-        userLogin: "👤 כניסת משתמש",
-        labManagerLogin: "👑 מנהל מעבדה",
+        debugConsole: "מסוף דיבאג",
+        adminPanel: "פאנל ניהול",
+        userLogin: "כניסת משתמש",
+        labManagerLogin: "מנהל מעבדה",
         labManagerPasswordLabel: "סיסמת מנהל מעבדה",
         enterLabManagerPassword: "הכנס סיסמת מנהל",
-        labManagerLoginBtn: "👑 כניסה כמנהל מעבדה",
+        labManagerLoginBtn: "כניסה כמנהל מעבדה",
         labManagerHint: "הסיסמה נקבעת על ידי מנהל המערכת הראשי",
-        godModeControlRoom: "🛠️ חדר פיקוד של God Mode",
-        summaryFinancial: "📈 סיכום פיננסי",
+        godModeControlRoom: "חדר פיקוד של God Mode",
+        summaryFinancial: "סיכום פיננסי",
         totalIncome: "סה\"כ הכנסות",
         totalExpenses: "סה\"כ הוצאות",
         systemStatus: "מצב מערכת",
@@ -405,30 +405,30 @@ const translations = {
         usageHours: "שעות שימוש",
         exportFinances: "ייצא פיננסים",
         exportDebugData: "ייצא נתוני דיבוג",
-        manageUsers: "👥 ניהול משתמשים",
+        manageUsers: "ניהול משתמשים",
         addUser: "➕ הוסף משתמש",
         usernameLabel: "שם משתמש",
         roleLabel: "תפקיד",
         actionsLabel: "פעולות",
         noUserPermissions: "אין לך הרשאות לניהול משתמשים",
-        appearance: "🎨 מראה",
-        language: "🌐 שפה",
-        notifications: "🔔 התראות",
+        appearance: "מראה",
+        language: "שפה",
+        notifications: "התראות",
         showNotifications: "הצג התראות",
         synced: "מסונכרן",
         syncing: "מסנכרן...",
         error: "שגיאה",
         // Additional translations for dashboard
-        equipment: "⚙️ ציוד",
+        equipment: "ציוד",
         consumables: "צריכים",
         pendingOrders: "הזמנות ממתינות",
         exportExperiments: "ייצא ניסויים",
         exportInventory: "ייצא מלאי",
         exportEquipment: "ייצא ציוד",
         systemData: "נתוני מערכת",
-        maintenance: "🔧 תחזוקה",
+        maintenance: "תחזוקה",
         safety: "⚠️ בטיחות",
-        finances: "💰 פיננסים",
+        finances: "פיננסים",
         deleteAllData: "מחק את כל הנתונים",
         goToTestLab: "עבור ל-TEST-LAB לניהול מערכת מלא",
         general: "כללי",
@@ -471,33 +471,33 @@ const translations = {
         eventTypeOther: "אחר",
         notesPlaceholder: "פרטים נוספים...",
         calendarScopeLabel: "סיווג (סוג יומן)",
-        scopeLabOption: "🧪 יומן מעבדה (גלוי לכולם)",
-        scopePersonalOption: "👤 יומן אישי בלבד (פרטי)",
-        inviteUsersLabel: "📨 הזמן משתמשים",
-        saveEventBtn: "💾 שמור אירוע",
-        monthlyOverview: "📊 סקירה חודשית",
+        scopeLabOption: "יומן מעבדה (גלוי לכולם)",
+        scopePersonalOption: "יומן אישי בלבד (פרטי)",
+        inviteUsersLabel: "הזמן משתמשים",
+        saveEventBtn: "שמור אירוע",
+        monthlyOverview: "סקירה חודשית",
         // Lab Users panel
         labManagementSubtitle: "מעבדה",
         usersCountSuffix: "משתמשים",
         labUsersListTitle: "משתמשי המעבדה",
         fullNameLabel: "שם מלא",
         noLabUsersYet: "אין משתמשים עדיין",
-        youBadge: "🔒 אתה",
-        labManagerBadge: "👑 מנהל מעבדה",
+        youBadge: "אתה",
+        labManagerBadge: "מנהל מעבדה",
         addUserToLabTitle: "➕ הוסף משתמש למעבדה",
         usernamePlaceholderEx: "moshe",
         fullNamePlaceholderEx: "משה לוי",
-        labManagerRoleOpt: "👑 מנהל מעבדה",
+        labManagerRoleOpt: "מנהל מעבדה",
         engineerRoleOpt: "מהנדס",
         chemistRoleOpt: "כימאי",
         financeRoleOpt: "חשבונאי",
-        labUsersFirebaseHint: "💡 המשתמשים נשמרים ב-Firebase תחת המעבדה המקומית ומסונכרנים בזמן אמת.",
+        labUsersFirebaseHint: "המשתמשים נשמרים ב-Firebase תחת המעבדה המקומית ומסונכרנים בזמן אמת.",
         more: "עוד",
         eventsWord: "אירועים",
         noEventsWord: "אין אירועים"
     },
     en: {
-        firebaseBadge: "Firebase Realtime Database 🔥",
+        firebaseBadge: "Firebase Realtime Database",
         subtitle: "Lab inventory, equipment and orders in one place",
         infoTitle: "Command the lab",
         infoSubtext: "Unified observability, secure access, and fast sync.",
@@ -518,7 +518,7 @@ const translations = {
         loginSubtitle: "Synchronized Laboratory Management System",
         adminLogin: "Admin sign-in",
         backToLab: "Back to Lab",
-        adminAccess: "🔐 Admin Access",
+        adminAccess: "Admin Access",
         username: "Username",
         password: "Password",
         loginBtn: "Login",
@@ -526,23 +526,23 @@ const translations = {
         exitLab: "Exit lab",
         refresh: "Refresh",
         siteTitle: "BIOLAB - Laboratory Management System",
-        dashboard: "🏠 Dashboard",
-        experiments: "🧪 Experiments",
-        inventory: "📦 Inventory",
-        orders: "🚚 Orders",
-        equipment: "⚙️ Equipment",
-        schedules: "📅 Schedules",
-        maintenance: "🔧 Maintenance",
+        dashboard: "Dashboard",
+        experiments: "Experiments",
+        inventory: "Inventory",
+        orders: "Orders",
+        equipment: "Equipment",
+        schedules: "Schedules",
+        maintenance: "Maintenance",
         safety: "⚠️ Safety",
-        finances: "💰 Finances",
-        adminPanel: "👑 Admin Panel",
-        settings: "⚙️ Settings",
+        finances: "Finances",
+        adminPanel: "Admin Panel",
+        settings: "Settings",
         add: "Add",
         edit: "Edit",
         delete: "Delete",
         save: "Save",
         cancel: "Cancel",
-        msds: "📄 MSDS",
+        msds: "MSDS",
         uploadMsds: "Upload MSDS file",
         viewMsds: "View MSDS",
         view: "View",
@@ -605,31 +605,31 @@ const translations = {
         records: "Records",
         users: "Users",
         reports: "Reports",
-        calendar: "📅 Day Book",
-        personalBook: "👤 Personal Book",
-        labBook: "🧪 Lab Book",
-        labUsers: "👥 Lab Users",
-        priceQuotes: "💵 Price Quotes",
-        wishList: "✨ Wish List",
-        shoppingList: "🛒 Shopping List",
-        shoppingListItems: "🛍️ Items to Buy",
-        equipmentUsage: "📊 Equipment Usage",
-        exportData: "📥 Export Data",
+        calendar: "Day Book",
+        personalBook: "Personal Book",
+        labBook: "Lab Book",
+        labUsers: "Lab Users",
+        priceQuotes: "Price Quotes",
+        wishList: "Wish List",
+        shoppingList: "Shopping List",
+        shoppingListItems: "Items to Buy",
+        equipmentUsage: "Equipment Usage",
+        exportData: "Export Data",
         enterUsername: "Enter username",
         enterPassword: "Enter password",
         refreshData: "Refresh data",
         toggleMode: "Toggle mode",
         debugPanel: "Debug panel",
-        debugConsole: "🐛 Debug Console",
-        adminPanel: "👑 ADMIN PANEL",
-        userLogin: "👤 User login",
-        labManagerLogin: "👑 Lab Manager",
+        debugConsole: "Debug Console",
+        adminPanel: "ADMIN PANEL",
+        userLogin: "User login",
+        labManagerLogin: "Lab Manager",
         labManagerPasswordLabel: "Lab manager password",
         enterLabManagerPassword: "Enter lab manager password",
-        labManagerLoginBtn: "👑 Login as Lab Manager",
+        labManagerLoginBtn: "Login as Lab Manager",
         labManagerHint: "The password is set by the main system administrator",
-        godModeControlRoom: "🛠️ God Mode Control Room",
-        summaryFinancial: "📈 Financial summary",
+        godModeControlRoom: "God Mode Control Room",
+        summaryFinancial: "Financial summary",
         totalIncome: "Total income",
         totalExpenses: "Total expenses",
         systemStatus: "System Status",
@@ -645,30 +645,30 @@ const translations = {
         usageHours: "Usage hours",
         exportFinances: "Export finances",
         exportDebugData: "Export debug data",
-        manageUsers: "👥 User management",
+        manageUsers: "User management",
         addUser: "➕ Add user",
         usernameLabel: "Username",
         roleLabel: "Role",
         actionsLabel: "Actions",
         noUserPermissions: "You do not have permission to manage users",
-        appearance: "🎨 Appearance",
-        language: "🌐 Language",
-        notifications: "🔔 Notifications",
+        appearance: "Appearance",
+        language: "Language",
+        notifications: "Notifications",
         showNotifications: "Show notifications",
         synced: "Synced",
         syncing: "Syncing...",
         error: "Error",
         // Additional translations for dashboard
-        equipment: "⚙️ Equipment",
+        equipment: "Equipment",
         consumables: "Consumables",
         pendingOrders: "Pending Orders",
         exportExperiments: "Export Experiments",
         exportInventory: "Export Inventory",
         exportEquipment: "Export Equipment",
         systemData: "System Data",
-        maintenance: "🔧 Maintenance",
+        maintenance: "Maintenance",
         safety: "⚠️ Safety",
-        finances: "💰 Finances",
+        finances: "Finances",
         deleteAllData: "Delete All Data",
         goToTestLab: "Go to TEST-LAB for full system management",
         general: "General",
@@ -711,33 +711,33 @@ const translations = {
         eventTypeOther: "Other",
         notesPlaceholder: "Additional details...",
         calendarScopeLabel: "Scope (calendar type)",
-        scopeLabOption: "🧪 Lab calendar (visible to all)",
-        scopePersonalOption: "👤 Personal calendar only (private)",
-        inviteUsersLabel: "📨 Invite users",
-        saveEventBtn: "💾 Save event",
-        monthlyOverview: "📊 Monthly overview",
+        scopeLabOption: "Lab calendar (visible to all)",
+        scopePersonalOption: "Personal calendar only (private)",
+        inviteUsersLabel: "Invite users",
+        saveEventBtn: "Save event",
+        monthlyOverview: "Monthly overview",
         // Lab Users panel
         labManagementSubtitle: "Lab",
         usersCountSuffix: "users",
         labUsersListTitle: "Lab users",
         fullNameLabel: "Full name",
         noLabUsersYet: "No users yet",
-        youBadge: "🔒 You",
-        labManagerBadge: "👑 Lab Manager",
+        youBadge: "You",
+        labManagerBadge: "Lab Manager",
         addUserToLabTitle: "➕ Add user to lab",
         usernamePlaceholderEx: "moshe",
         fullNamePlaceholderEx: "John Doe",
-        labManagerRoleOpt: "👑 Lab Manager",
+        labManagerRoleOpt: "Lab Manager",
         engineerRoleOpt: "Engineer",
         chemistRoleOpt: "Chemist",
         financeRoleOpt: "Finance",
-        labUsersFirebaseHint: "💡 Users are saved in Firebase under the local lab and synced in real time.",
+        labUsersFirebaseHint: "Users are saved in Firebase under the local lab and synced in real time.",
         more: "more",
         eventsWord: "events",
         noEventsWord: "No events"
     },
     ru: {
-        firebaseBadge: "Firebase Realtime Database 🔥",
+        firebaseBadge: "Firebase Realtime Database",
         subtitle: "Запасы, оборудование и заказы лаборатории в одном месте",
         infoTitle: "Контроль лаборатории",
         infoSubtext: "Безопасность Google, мониторинг и синхронизация в один клик.",
@@ -758,7 +758,7 @@ const translations = {
         loginSubtitle: "Система управления лабораторией",
         adminLogin: "Вход администратора",
         backToLab: "Назад к лаборатории",
-        adminAccess: "🔐 Доступ админа",
+        adminAccess: "Доступ админа",
         username: "Имя пользователя",
         password: "Пароль",
         loginBtn: "Войти",
@@ -766,23 +766,23 @@ const translations = {
         exitLab: "Выйти из лаборатории",
         refresh: "Обновить",
         siteTitle: "BIOLAB - Система управления лабораторией",
-        dashboard: "🏠 Панель",
-        experiments: "🧪 Эксперименты",
-        inventory: "📦 Инвентарь",
-        orders: "🚚 Заказы",
-        equipment: "⚙️ Оборудование",
-        schedules: "📅 Расписание",
-        maintenance: "🔧 Обслуживание",
+        dashboard: "Панель",
+        experiments: "Эксперименты",
+        inventory: "Инвентарь",
+        orders: "Заказы",
+        equipment: "Оборудование",
+        schedules: "Расписание",
+        maintenance: "Обслуживание",
         safety: "⚠️ Безопасность",
-        finances: "💰 Финансы",
-        adminPanel: "👑 Админ панель",
-        settings: "⚙️ Настройки",
+        finances: "Финансы",
+        adminPanel: "Админ панель",
+        settings: "Настройки",
         add: "Добавить",
         edit: "Редактировать",
         delete: "Удалить",
         save: "Сохранить",
         cancel: "Отмена",
-        msds: "📄 MSDS",
+        msds: "MSDS",
         uploadMsds: "Загрузить MSDS",
         viewMsds: "Просмотр MSDS",
         view: "Просмотр",
@@ -845,59 +845,59 @@ const translations = {
         records: "Записи",
         users: "Пользователи",
         reports: "Отчеты",
-        calendar: "📅 Дневник",
-        personalBook: "👤 Личный дневник",
-        labBook: "🧪 Лаб. дневник",
-        labUsers: "👥 Пользователи лаборатории",
-        priceQuotes: "💵 Коммерческие предложения",
-        wishList: "✨ Список желаний",
-        shoppingList: "🛒 Список покупок",
-        shoppingListItems: "🛍️ Товары для покупки",
-        equipmentUsage: "📊 Использование оборудования",
-        exportData: "📥 Экспорт данных",
+        calendar: "Дневник",
+        personalBook: "Личный дневник",
+        labBook: "Лаб. дневник",
+        labUsers: "Пользователи лаборатории",
+        priceQuotes: "Коммерческие предложения",
+        wishList: "Список желаний",
+        shoppingList: "Список покупок",
+        shoppingListItems: "Товары для покупки",
+        equipmentUsage: "Использование оборудования",
+        exportData: "Экспорт данных",
         enterUsername: "Введите имя пользователя",
         enterPassword: "Введите пароль",
         refreshData: "Обновить данные",
         toggleMode: "Переключить режим",
         debugPanel: "Панель отладки",
-        debugConsole: "🐛 Консоль отладки",
-        adminPanel: "👑 ПАНЕЛЬ АДМИНИСТРАТОРА",
-        userLogin: "👤 Вход пользователя",
-        labManagerLogin: "👑 Менеджер лаборатории",
+        debugConsole: "Консоль отладки",
+        adminPanel: "ПАНЕЛЬ АДМИНИСТРАТОРА",
+        userLogin: "Вход пользователя",
+        labManagerLogin: "Менеджер лаборатории",
         labManagerPasswordLabel: "Пароль менеджера лаборатории",
         enterLabManagerPassword: "Введите пароль менеджера лаборатории",
-        labManagerLoginBtn: "👑 Войти как менеджер лаборатории",
+        labManagerLoginBtn: "Войти как менеджер лаборатории",
         labManagerHint: "Пароль устанавливается главным администратором системы",
-        godModeControlRoom: "🛠️ Кабинет управления God Mode",
-        summaryFinancial: "📈 Финансовое резюме",
+        godModeControlRoom: "Кабинет управления God Mode",
+        summaryFinancial: "Финансовое резюме",
         totalIncome: "Общий доход",
         totalExpenses: "Общие расходы",
         exportFinances: "Экспорт финансов",
         exportDebugData: "Экспорт отладочных данных",
-        manageUsers: "👥 Управление пользователями",
+        manageUsers: "Управление пользователями",
         addUser: "➕ Добавить пользователя",
         usernameLabel: "Имя пользователя",
         roleLabel: "Роль",
         actionsLabel: "Действия",
         noUserPermissions: "У вас нет прав для управления пользователями",
-        appearance: "🎨 Внешний вид",
-        language: "🌐 Язык",
-        notifications: "🔔 Уведомления",
+        appearance: "Внешний вид",
+        language: "Язык",
+        notifications: "Уведомления",
         showNotifications: "Показать уведомления",
         synced: "Синхронизировано",
         syncing: "Синхронизация...",
         error: "Ошибка",
         // Additional translations for dashboard
-        equipment: "⚙️ Оборудование",
+        equipment: "Оборудование",
         consumables: "Расходники",
         pendingOrders: "Ожидающие заказы",
         exportExperiments: "Экспорт экспериментов",
         exportInventory: "Экспорт инвентаря",
         exportEquipment: "Экспорт оборудования",
         systemData: "Данные системы",
-        maintenance: "🔧 Обслуживание",
+        maintenance: "Обслуживание",
         safety: "⚠️ Безопасность",
-        finances: "💰 Финансы",
+        finances: "Финансы",
         deleteAllData: "Удалить все данные",
         goToTestLab: "Перейдите в TEST-LAB для полного управления системой",
         // Filter options
@@ -934,33 +934,33 @@ const translations = {
         eventTypeOther: "Другое",
         notesPlaceholder: "Дополнительные детали...",
         calendarScopeLabel: "Область (тип календаря)",
-        scopeLabOption: "🧪 Календарь лаборатории (виден всем)",
-        scopePersonalOption: "👤 Только личный календарь (приватно)",
-        inviteUsersLabel: "📨 Пригласить пользователей",
-        saveEventBtn: "💾 Сохранить событие",
-        monthlyOverview: "📊 Обзор за месяц",
+        scopeLabOption: "Календарь лаборатории (виден всем)",
+        scopePersonalOption: "Только личный календарь (приватно)",
+        inviteUsersLabel: "Пригласить пользователей",
+        saveEventBtn: "Сохранить событие",
+        monthlyOverview: "Обзор за месяц",
         // Lab Users panel
         labManagementSubtitle: "Лаборатория",
         usersCountSuffix: "пользователей",
         labUsersListTitle: "Пользователи лаборатории",
         fullNameLabel: "Полное имя",
         noLabUsersYet: "Пока нет пользователей",
-        youBadge: "🔒 Вы",
-        labManagerBadge: "👑 Менеджер лаборатории",
+        youBadge: "Вы",
+        labManagerBadge: "Менеджер лаборатории",
         addUserToLabTitle: "➕ Добавить пользователя в лабораторию",
         usernamePlaceholderEx: "moshe",
         fullNamePlaceholderEx: "Иван Иванов",
-        labManagerRoleOpt: "👑 Менеджер лаборатории",
+        labManagerRoleOpt: "Менеджер лаборатории",
         engineerRoleOpt: "Инженер",
         chemistRoleOpt: "Химик",
         financeRoleOpt: "Бухгалтер",
-        labUsersFirebaseHint: "💡 Пользователи сохраняются в Firebase под локальной лабораторией и синхронизируются в реальном времени.",
+        labUsersFirebaseHint: "Пользователи сохраняются в Firebase под локальной лабораторией и синхронизируются в реальном времени.",
         more: "ещё",
         eventsWord: "событий",
         noEventsWord: "Нет событий"
     },
     ar: {
-        firebaseBadge: "Firebase Realtime Database 🔥",
+        firebaseBadge: "Firebase Realtime Database",
         subtitle: "مخزون المختبر ومعداته وطلباته في مكان واحد",
         infoTitle: "تحكم في المختبر",
         infoSubtext: "أدوات كاملة، أمان Google، وتزامن سريع.",
@@ -981,7 +981,7 @@ const translations = {
         loginSubtitle: "نظام إدارة المختبرات",
         adminLogin: "دخول لوحة الإدارة",
         backToLab: "العودة للمختبر",
-        adminAccess: "🔐 وصول المدير",
+        adminAccess: "وصول المدير",
         username: "اسم المستخدم",
         password: "كلمة المرور",
         loginBtn: "دخول",
@@ -989,23 +989,23 @@ const translations = {
         exitLab: "الخروج من المختبر",
         refresh: "تحديث",
         siteTitle: "BIOLAB - نظام إدارة المختبرات",
-        dashboard: "🏠 لوحة التحكم",
-        experiments: "🧪 التجارب",
-        inventory: "📦 المخزون",
-        orders: "🚚 الطلبات",
-        equipment: "⚙️ المعدات",
-        schedules: "📅 الجداول",
-        maintenance: "🔧 الصيانة",
+        dashboard: "لوحة التحكم",
+        experiments: "التجارب",
+        inventory: "المخزون",
+        orders: "الطلبات",
+        equipment: "المعدات",
+        schedules: "الجداول",
+        maintenance: "الصيانة",
         safety: "⚠️ السلامة",
-        finances: "💰 المالية",
-        adminPanel: "👑 لوحة الإدارة",
-        settings: "⚙️ الإعدادات",
+        finances: "المالية",
+        adminPanel: "لوحة الإدارة",
+        settings: "الإعدادات",
         add: "إضافة",
         edit: "تعديل",
         delete: "حذف",
         save: "حفظ",
         cancel: "إلغاء",
-        msds: "📄 MSDS",
+        msds: "MSDS",
         uploadMsds: "رفع ملف MSDS",
         viewMsds: "عرض MSDS",
         view: "عرض",
@@ -1068,58 +1068,58 @@ const translations = {
         records: "السجلات",
         users: "المستخدمون",
         reports: "التقارير",
-        calendar: "📅 دفتر اليومية",
-        personalBook: "👤 دفتر شخصي",
-        labBook: "🧪 دفتر المختبر",
-        priceQuotes: "💵 عروض الأسعار",
-        wishList: "✨ قائمة الرغبات",
-        shoppingList: "🛒 قائمة التسوق",
-        shoppingListItems: "🛍️ عناصر للشراء",
-        equipmentUsage: "📊 استخدام المعدات",
-        exportData: "📥 تصدير البيانات",
+        calendar: "دفتر اليومية",
+        personalBook: "دفتر شخصي",
+        labBook: "دفتر المختبر",
+        priceQuotes: "عروض الأسعار",
+        wishList: "قائمة الرغبات",
+        shoppingList: "قائمة التسوق",
+        shoppingListItems: "عناصر للشراء",
+        equipmentUsage: "استخدام المعدات",
+        exportData: "تصدير البيانات",
         enterUsername: "أدخل اسم المستخدم",
         enterPassword: "أدخل كلمة المرور",
         refreshData: "تحديث البيانات",
         toggleMode: "تبديل الوضع",
         debugPanel: "لوحة التصحيح",
-        debugConsole: "🐛 وحدة التصحيح",
-        adminPanel: "👑 لوحة الإدارة",
-        userLogin: "👤 دخول المستخدم",
-        labManagerLogin: "👑 مدير المختبر",
+        debugConsole: "وحدة التصحيح",
+        adminPanel: "لوحة الإدارة",
+        userLogin: "دخول المستخدم",
+        labManagerLogin: "مدير المختبر",
         labManagerPasswordLabel: "كلمة مرور مدير المختبر",
         enterLabManagerPassword: "أدخل كلمة مرور مدير المختبر",
-        labManagerLoginBtn: "👑 الدخول كمدير مختبر",
+        labManagerLoginBtn: "الدخول كمدير مختبر",
         labManagerHint: "يتم تعيين كلمة المرور من قبل مدير النظام الرئيسي",
-        godModeControlRoom: "🛠️ غرفة تحكم وضع God Mode",
-        summaryFinancial: "📈 ملخص مالي",
+        godModeControlRoom: "غرفة تحكم وضع God Mode",
+        summaryFinancial: "ملخص مالي",
         totalIncome: "إجمالي الدخل",
         totalExpenses: "إجمالي المصروفات",
         exportFinances: "تصدير المالية",
         exportDebugData: "تصدير بيانات التصحيح",
-        manageUsers: "👥 إدارة المستخدمين",
+        manageUsers: "إدارة المستخدمين",
         addUser: "➕ إضافة مستخدم",
         usernameLabel: "اسم المستخدم",
         roleLabel: "الدور",
         actionsLabel: "الإجراءات",
         noUserPermissions: "ليس لديك إذن لإدارة المستخدمين",
-        appearance: "🎨 المظهر",
-        language: "🌐 اللغة",
-        notifications: "🔔 الإشعارات",
+        appearance: "المظهر",
+        language: "اللغة",
+        notifications: "الإشعارات",
         showNotifications: "عرض الإشعارات",
         synced: "متزامن",
         syncing: "جاري المزامنة...",
         error: "خطأ",
         // Additional translations for dashboard
-        equipment: "⚙️ المعدات",
+        equipment: "المعدات",
         consumables: "مستهلكات",
         pendingOrders: "الطلبات المعلقة",
         exportExperiments: "تصدير التجارب",
         exportInventory: "تصدير المخزون",
         exportEquipment: "تصدير المعدات",
         systemData: "بيانات النظام",
-        maintenance: "🔧 الصيانة",
+        maintenance: "الصيانة",
         safety: "⚠️ السلامة",
-        finances: "💰 المالية",
+        finances: "المالية",
         deleteAllData: "حذف جميع البيانات",
         goToTestLab: "انتقل إلى TEST-LAB لإدارة النظام الكاملة",
         // Filter options
@@ -1156,27 +1156,27 @@ const translations = {
         eventTypeOther: "أخرى",
         notesPlaceholder: "تفاصيل إضافية...",
         calendarScopeLabel: "النطاق (نوع التقويم)",
-        scopeLabOption: "🧪 تقويم المختبر (مرئي للجميع)",
-        scopePersonalOption: "👤 تقويم شخصي فقط (خاص)",
-        inviteUsersLabel: "📨 دعوة مستخدمين",
-        saveEventBtn: "💾 حفظ الحدث",
-        monthlyOverview: "📊 نظرة عامة شهرية",
+        scopeLabOption: "تقويم المختبر (مرئي للجميع)",
+        scopePersonalOption: "تقويم شخصي فقط (خاص)",
+        inviteUsersLabel: "دعوة مستخدمين",
+        saveEventBtn: "حفظ الحدث",
+        monthlyOverview: "نظرة عامة شهرية",
         // Lab Users panel
         labManagementSubtitle: "المختبر",
         usersCountSuffix: "مستخدمين",
         labUsersListTitle: "مستخدمو المختبر",
         fullNameLabel: "الاسم الكامل",
         noLabUsersYet: "لا يوجد مستخدمون بعد",
-        youBadge: "🔒 أنت",
-        labManagerBadge: "👑 مدير المختبر",
+        youBadge: "أنت",
+        labManagerBadge: "مدير المختبر",
         addUserToLabTitle: "➕ إضافة مستخدم للمختبر",
         usernamePlaceholderEx: "moshe",
         fullNamePlaceholderEx: "محمد أحمد",
-        labManagerRoleOpt: "👑 مدير المختبر",
+        labManagerRoleOpt: "مدير المختبر",
         engineerRoleOpt: "مهندس",
         chemistRoleOpt: "كيميائي",
         financeRoleOpt: "محاسب",
-        labUsersFirebaseHint: "💡 يتم حفظ المستخدمين في Firebase ضمن المختبر المحلي وتتم مزامنتهم في الوقت الفعلي.",
+        labUsersFirebaseHint: "يتم حفظ المستخدمين في Firebase ضمن المختبر المحلي وتتم مزامنتهم في الوقت الفعلي.",
         more: "المزيد",
         eventsWord: "أحداث",
         noEventsWord: "لا توجد أحداث"
@@ -1410,7 +1410,7 @@ function logSecurityEvent(type, details) {
     };
     securityLogs.unshift(entry);
     if (securityLogs.length > 200) securityLogs.pop();
-    logDebug(`🔒 [SECURITY] ${type}: ${details}`, type.includes('LOCKOUT') || type.includes('FAIL') ? 'error' : 'info');
+    logDebug(`[SECURITY] ${type}: ${details}`, type.includes('LOCKOUT') || type.includes('FAIL') ? 'error' : 'info');
 }
 
 function initIdleTimer() {
@@ -1559,7 +1559,7 @@ function applyLabModules(val) {
         renderContent();
     }
     showSyncStatus('success', 'מודולי המעבדה עודכנו');
-    logDebug('🧩 Lab modules updated: ' + (LAB_MODULE_KEYS.filter(k => !next[k]).join(', ') || 'all enabled'), 'info');
+    logDebug('Lab modules updated: ' + (LAB_MODULE_KEYS.filter(k => !next[k]).join(', ') || 'all enabled'), 'info');
 }
 
 // ============ TRANSLATION HELPER ============
@@ -1572,25 +1572,25 @@ function t(key) {
 function getTabTitle(key) {
     const t = translations[currentLanguage] || translations['he'];
     const titleMap = {
-        'dashboard': t.dashboard || '🏠 Dashboard',
-        'calendar': t.calendar || '📅 Calendar',
-        'experiments': t.experiments || '🧪 Experiments',
-        'inventory': t.inventory || '📦 Inventory',
-        'orders': t.orders || '🚚 Orders',
-        'equipment': t.equipment || '⚙️ Equipment',
-        'equipment-usage': t.equipmentUsage || '📊 Equipment Usage',
-        'schedules': t.schedules || '📅 Schedules',
-        'maintenance': t.maintenance || '🔧 Maintenance',
+        'dashboard': t.dashboard || 'Dashboard',
+        'calendar': t.calendar || 'Calendar',
+        'experiments': t.experiments || 'Experiments',
+        'inventory': t.inventory || 'Inventory',
+        'orders': t.orders || 'Orders',
+        'equipment': t.equipment || 'Equipment',
+        'equipment-usage': t.equipmentUsage || 'Equipment Usage',
+        'schedules': t.schedules || 'Schedules',
+        'maintenance': t.maintenance || 'Maintenance',
         'safety': t.safety || '⚠️ Safety',
-        'finances': t.finances || '💰 Finances',
-        'price-quotes': t.priceQuotes || '💵 Price Quotes',
-        'shopping-list': t.shoppingList || '🛒 Shopping List',
-        'reports': t.reports || '📊 Reports',
-        'export': t.exportData || '📥 Export Data',
-        'admin-panel': t.adminPanel || '👑 Admin Panel',
-        'users': t.users || '👥 Users',
-        'settings': t.settings || '⚙️ Settings',
-        'lab-users': t.labUsers || '👥 Lab Users'
+        'finances': t.finances || 'Finances',
+        'price-quotes': t.priceQuotes || 'Price Quotes',
+        'shopping-list': t.shoppingList || 'Shopping List',
+        'reports': t.reports || 'Reports',
+        'export': t.exportData || 'Export Data',
+        'admin-panel': t.adminPanel || 'Admin Panel',
+        'users': t.users || 'Users',
+        'settings': t.settings || 'Settings',
+        'lab-users': t.labUsers || 'Lab Users'
     };
     return titleMap[key] || key;
 }
@@ -2082,20 +2082,20 @@ function renderGodModePanel() {
                 ${statsHtml}
             </div>
             <div class="god-panel-actions">
-                <button class="btn-refresh" onclick="renderGodModePanel()">🔄 Refresh</button>
-                <button class="btn-refresh" onclick="exportDebugData()">🐛 Export Logs</button>
-                <button class="btn-refresh" onclick="toggleDebug()">🐞 Debug Console</button>
-                <button class="btn-add" onclick="activateAdminSession()">🚀 Enter Admin Dashboard</button>
+                <button class="btn-refresh" onclick="renderGodModePanel()">Refresh</button>
+                <button class="btn-refresh" onclick="exportDebugData()">Export Logs</button>
+                <button class="btn-refresh" onclick="toggleDebug()">Debug Console</button>
+                <button class="btn-add" onclick="activateAdminSession()">Enter Admin Dashboard</button>
             </div>
         </div>
         <div class="card">
-            <h3>🧪 Lab Codes</h3>
+            <h3>Lab Codes</h3>
             <div class="activity-log">
                 ${labsHtml || '<p style="color: #9ca3af;">No labs configured yet</p>'}
             </div>
         </div>
         <div class="card">
-            <h3>📋 Debug Feed</h3>
+            <h3>Debug Feed</h3>
             <div class="activity-log">
                 ${logsHtml || '<p style="color: #9ca3af;">No debug entries yet</p>'}
             </div>
@@ -2170,7 +2170,7 @@ function activateAdminSession(username = 'admin', userRecord = null) {
     document.getElementById('adminLoginScreen').style.display = 'none';
     document.getElementById('dashboardScreen').classList.add('active');
     document.getElementById('userName').textContent = currentUser.name;
-    document.getElementById('userRole').textContent = '👑 Admin';
+    document.getElementById('userRole').textContent = 'Admin';
     document.getElementById('syncIndicator').classList.remove('hidden');
     renderMenu();
     loadFromCloud();
@@ -2221,7 +2221,7 @@ async function adminLogin() {
     document.getElementById('adminLoginScreen').style.display = 'none';
     document.getElementById('dashboardScreen').classList.add('active');
     document.getElementById('userName').textContent = session.name;
-    document.getElementById('userRole').textContent = '👑 Admin';
+    document.getElementById('userRole').textContent = 'Admin';
     document.getElementById('syncIndicator').classList.remove('hidden');
 
     renderMenu();
@@ -2328,7 +2328,7 @@ async function labManagerLogin() {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('dashboardScreen').classList.add('active');
     document.getElementById('userName').textContent = currentUser.name;
-    document.getElementById('userRole').textContent = '👑 מנהל מעבדה';
+    document.getElementById('userRole').textContent = 'מנהל מעבדה';
     document.getElementById('syncIndicator').classList.remove('hidden');
 
     renderMenu();
@@ -2378,7 +2378,7 @@ async function login() {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('dashboardScreen').classList.add('active');
     document.getElementById('userName').textContent = session.name;
-    document.getElementById('userRole').textContent = session.role === 'lab_manager' ? '👑 מנהל מעבדה' : session.role;
+    document.getElementById('userRole').textContent = session.role === 'lab_manager' ? 'מנהל מעבדה' : session.role;
     document.getElementById('syncIndicator').classList.remove('hidden');
 
     await loadLabUsers();
@@ -2704,7 +2704,7 @@ async function setupRealtimeSync() {
                 if (currentUser && currentTab) {
                     renderContent();
                     showSyncStatus('success', 'עודכן');
-                    logDebug('🔄 Realtime sync updated', 'info');
+                    logDebug('Realtime sync updated', 'info');
                 }
             }
         });
@@ -2883,7 +2883,7 @@ async function submitAddLabFromSidebar() {
     if (currentTab === 'admin-panel') renderAdminPanel();
 
     alert('✅ מעבדה ' + code + ' (' + name + ') נוספה בהצלחה!' +
-        (savedToFirebase ? ' (נשמרה ב-Firebase ☁️)' : '') +
+        (savedToFirebase ? ' (נשמרה ב-Firebase)' : '') +
         (managerCreated ? '\n\nנוצר חשבון מנהל מעבדה (שם משתמש: manager).' : ''));
 }
 
@@ -3177,7 +3177,7 @@ function viewApiKeys() {
         googleCalendar: GOOGLE_API_KEY ? GOOGLE_API_KEY.substring(0, 10) + '...' : 'Not configured'
     };
 
-    alert(`🔑 API Keys Status\n\nFirebase: ${keys.firebase}\nCalendar: ${keys.googleCalendar}\n\nFull keys are hidden for security.`);
+    alert(`API Keys Status\n\nFirebase: ${keys.firebase}\nCalendar: ${keys.googleCalendar}\n\nFull keys are hidden for security.`);
 }
 
 const localAdminNotes = [];
@@ -3219,9 +3219,8 @@ async function renderAdminPanel() {
     const totalRecs = health.totalRecords;
 
     // ── card helper ──
-    const statCard = (icon, label, value, color, sub = '') => `
+    const statCard = (label, value, color, sub = '') => `
         <div style="background:rgba(15,23,42,0.9); border:1px solid ${color}44; border-radius:16px; padding:24px 20px; display:flex; flex-direction:column; gap:6px; position:relative; overflow:hidden;">
-            <div style="position:absolute;top:-10px;right:-10px;font-size:60px;opacity:0.07;">${icon}</div>
             <div style="font-size:11px; font-weight:700; letter-spacing:1px; color:${color}; text-transform:uppercase;">${label}</div>
             <div style="font-size:32px; font-weight:900; color:#f1f5f9;">${value}</div>
             ${sub ? `<div style="font-size:12px;color:#64748b;">${sub}</div>` : ''}
@@ -3238,13 +3237,13 @@ async function renderAdminPanel() {
 
     // ── tabs ──
     const tabs = [
-        { id: 'overview', icon: '📊', label: 'סקירה' },
-        { id: 'labs', icon: '🏢', label: 'מעבדות' },
-        { id: 'users', icon: '👥', label: 'משתמשים' },
-        { id: 'security', icon: '🔒', label: 'אבטחה' },
-        { id: 'firebase', icon: '🔥', label: 'Firebase' },
-        { id: 'backup', icon: '💾', label: 'גיבוי' },
-        { id: 'activity', icon: '📜', label: 'לוג פעילות' },
+        { id: 'overview', icon: '', label: 'סקירה' },
+        { id: 'labs', icon: '', label: 'מעבדות' },
+        { id: 'users', icon: '', label: 'משתמשים' },
+        { id: 'security', icon: '', label: 'אבטחה' },
+        { id: 'firebase', icon: '', label: 'Firebase' },
+        { id: 'backup', icon: '', label: 'גיבוי' },
+        { id: 'activity', icon: '', label: 'לוג פעילות' },
         { id: 'danger', icon: '⚠️', label: 'Danger Zone' },
     ];
 
@@ -3257,7 +3256,7 @@ async function renderAdminPanel() {
                     background:${adminActiveTab === tab.id ? 'linear-gradient(135deg,#3b82f6,#2563eb)' : 'transparent'};
                     color:${adminActiveTab === tab.id ? 'white' : '#64748b'};
                     box-shadow:${adminActiveTab === tab.id ? '0 4px 12px rgba(37,99,235,.35)' : 'none'};">
-                    ${tab.icon} ${tab.label}
+                    ${tab.icon ? tab.icon + ' ' : ''}${tab.label}
                 </button>`).join('')}
         </div>`;
 
@@ -3268,37 +3267,37 @@ async function renderAdminPanel() {
     // ════════════════════════════════════════
     if (adminActiveTab === 'overview') {
         const svcs = [
-            { label: '🔥 Firebase Database', ok: firebaseReady },
-            { label: '📅 Google Calendar', ok: typeof googleCalendarReady !== 'undefined' && googleCalendarReady },
-            { label: '☁️ Cloud Sync', ok: firebaseReady },
-            { label: '💓 System Health', ok: health.status === 'healthy' },
+            { label: 'Firebase Database', ok: firebaseReady },
+            { label: 'Google Calendar', ok: typeof googleCalendarReady !== 'undefined' && googleCalendarReady },
+            { label: 'Cloud Sync', ok: firebaseReady },
+            { label: 'System Health', ok: health.status === 'healthy' },
         ];
         const mods = [
-            { label: '🧪 ניסויים', val: memory.experiments },
-            { label: '📦 מלאי', val: memory.inventory },
-            { label: '⚙️ ציוד', val: memory.equipment },
-            { label: '💰 פיננסים', val: memory.finances },
-            { label: '🔧 תחזוקה', val: memory.maintenance },
+            { label: 'ניסויים', val: memory.experiments },
+            { label: 'מלאי', val: memory.inventory },
+            { label: 'ציוד', val: memory.equipment },
+            { label: 'פיננסים', val: memory.finances },
+            { label: 'תחזוקה', val: memory.maintenance },
             { label: '⚠️ בטיחות', val: memory.safety },
-            { label: '📅 לוחות', val: memory.schedules },
-            { label: '📋 הזמנות', val: memory.orders },
+            { label: 'לוחות', val: memory.schedules },
+            { label: 'הזמנות', val: memory.orders },
         ];
 
         tabContent = `
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;">
-                ${statCard('👥', 'משתמשים', totalUsers, '#3b82f6', `${totalLabs} מעבדות`)}
-                ${statCard('📁', 'רשומות', totalRecs, '#8b5cf6', 'כלל המודולים')}
-                ${statCard('💽', 'אחסון', estimatedStorage, '#f59e0b', 'Firebase')}
-                ${statCard('🔥', 'Firebase', firebaseReady ? 'פעיל' : 'מנותק', firebaseReady ? '#10b981' : '#ef4444', health.responseTime || '')}
+                ${statCard('משתמשים', totalUsers, '#3b82f6', `${totalLabs} מעבדות`)}
+                ${statCard('רשומות', totalRecs, '#8b5cf6', 'כלל המודולים')}
+                ${statCard('אחסון', estimatedStorage, '#f59e0b', 'Firebase')}
+                ${statCard('Firebase', firebaseReady ? 'פעיל' : 'מנותק', firebaseReady ? '#10b981' : '#ef4444', health.responseTime || '')}
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
-                ${sectionCard('⚡ סטטוס שירותים', svcs.map(s => `
+                ${sectionCard('סטטוס שירותים', svcs.map(s => `
                     <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
                         <span style="font-size:14px;color:#cbd5e1;">${s.label}</span>
                         ${badge(s.ok ? 'פעיל' : 'לא פעיל', s.ok ? '#10b981' : '#ef4444')}
                     </div>`).join(''))}
-                ${sectionCard('📊 נתוני מודולים', `
+                ${sectionCard('נתוני מודולים', `
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;">
                         ${mods.map(m => `
                             <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 8px;border-bottom:1px solid rgba(255,255,255,0.04);">
@@ -3308,11 +3307,11 @@ async function renderAdminPanel() {
                     </div>`)}
             </div>
 
-            ${sectionCard('⚡ פעולות מהירות', `
+            ${sectionCard('פעולות מהירות', `
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                    <button class="btn-add" onclick="backupDatabase()">💾 צור גיבוי</button>
-                    <button class="btn-refresh" onclick="testFirebaseConnection()">🧪 בדוק Firebase</button>
-                    <button class="btn-refresh" onclick="loadFromCloud();renderContent();">🔄 רענן נתונים</button>
+                    <button class="btn-add" onclick="backupDatabase()">צור גיבוי</button>
+                    <button class="btn-refresh" onclick="testFirebaseConnection()">בדוק Firebase</button>
+                    <button class="btn-refresh" onclick="loadFromCloud();renderContent();">רענן נתונים</button>
                     <button class="btn-refresh" onclick="recordNotificationLocally()">${uiIcon('pencil')} ${adminSupplyText('רישום הערה מקומית', 'Record a local note')}</button>
                 </div>
                 <ul id="localAdminNotes" class="local-admin-notes" aria-label="${adminSupplyText('הערות בסשן הנוכחי', 'Notes in this session')}"${localAdminNotes.length ? '' : ' hidden'}>${localAdminNotes.map(note => `<li>${sanitizeHTML(note)}</li>`).join('')}</ul>`)}
@@ -3334,7 +3333,7 @@ async function renderAdminPanel() {
                     <td style="padding:13px 14px;color:#64748b;font-size:13px;">${created}</td>
                     <td style="padding:13px 14px;">
                         <div style="display:flex;align-items:center;gap:8px;">
-                            ${badge(lab.managerSet ? '🔑 חשבון מנהל קיים' : 'אין חשבון מנהל', lab.managerSet ? '#10b981' : '#64748b')}
+                            ${badge(lab.managerSet ? 'חשבון מנהל קיים' : 'אין חשבון מנהל', lab.managerSet ? '#10b981' : '#64748b')}
                             <button onclick="openSetPasswordModal('${code}','${lab.name || code}')"
                                 style="padding:4px 10px;background:rgba(245,158,11,0.15);border:1px solid #f59e0b66;border-radius:7px;color:#fbbf24;cursor:pointer;font-size:11px;font-weight:600;transition:all .2s;"
                                 onmouseover="this.style.background='rgba(245,158,11,0.3)'" onmouseout="this.style.background='rgba(245,158,11,0.15)'">
@@ -3347,7 +3346,7 @@ async function renderAdminPanel() {
                         <button onclick="openLabModulesModal('${code}')" title="ניהול גישה למודולים של המעבדה"
                             style="padding:5px 12px;background:rgba(45,212,191,0.12);border:1px solid #2dd4bf66;border-radius:7px;color:#2dd4bf;cursor:pointer;font-size:12px;font-weight:600;transition:all .2s;"
                             onmouseover="this.style.background='rgba(45,212,191,0.25)'" onmouseout="this.style.background='rgba(45,212,191,0.12)'">
-                            🧩 מודולים${lab.modulesDisabled ? ` · ${lab.modulesDisabled} כבויים` : ''}
+                            מודולים${lab.modulesDisabled ? ` · ${lab.modulesDisabled} כבויים` : ''}
                         </button>
                         <button onclick="if(confirm('למחוק מעבדה ${code}?')){delete allLabs['${code}'];if(database&&firebaseReady){database.ref('system/labs/${code}').remove().then(()=>logDebug('🗑️ Lab ${code} deleted from Firebase','success'));}renderAdminPanel();}"
                             style="padding:5px 12px;background:transparent;border:1px solid #ef444466;border-radius:7px;color:#f87171;cursor:pointer;font-size:12px;transition:all .2s;"
@@ -3360,10 +3359,10 @@ async function renderAdminPanel() {
         }).join('');
 
         tabContent = `
-            ${sectionCard(`🏢 מעבדות (${Object.keys(allLabs).length})`, `
+            ${sectionCard(`מעבדות (${Object.keys(allLabs).length})`, `
                 <div style="margin-bottom:14px;">
                     <button class="btn-add" onclick="setAdminTab('labs_add')">➕ הוסף מעבדה</button>
-                    <button class="btn-refresh" style="margin-right:8px;" onclick="loadLabsFromCloud().then(()=>renderAdminPanel())">🔄 רענן</button>
+                    <button class="btn-refresh" style="margin-right:8px;" onclick="loadLabsFromCloud().then(()=>renderAdminPanel())">רענן</button>
                 </div>
                 <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);">
                     <table style="width:100%;border-collapse:collapse;">
@@ -3403,7 +3402,7 @@ async function renderAdminPanel() {
             <tr style="border-bottom:1px solid rgba(255,255,255,0.04);" onmouseover="this.style.background='rgba(59,130,246,0.06)'" onmouseout="this.style.background=''">
                 <td style="padding:13px 14px;font-weight:700;color:#e2e8f0;">${uname}</td>
                 <td style="padding:13px 14px;color:#cbd5e1;">${user.name || '—'}</td>
-                <td style="padding:13px 14px;">${badge(user.role === 'admin' ? '👑 מנהל' : user.role, user.role === 'admin' ? '#f59e0b' : '#3b82f6')}</td>
+                <td style="padding:13px 14px;">${badge(user.role === 'admin' ? 'מנהל' : user.role, user.role === 'admin' ? '#f59e0b' : '#3b82f6')}</td>
                 <td style="padding:13px 14px;color:#64748b;font-size:12px;">${(user.permissions || []).slice(0, 3).join(', ')}${(user.permissions || []).length > 3 ? '…' : ''}</td>
                 <td style="padding:13px 14px;">
                     ${uname !== 'admin' ? `
@@ -3413,7 +3412,7 @@ async function renderAdminPanel() {
             </tr>`).join('');
 
         tabContent = `
-            ${sectionCard(`👥 משתמשים (${Object.keys(users).length})`, `
+            ${sectionCard(`משתמשים (${Object.keys(users).length})`, `
                 <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);">
                     <table style="width:100%;border-collapse:collapse;">
                         <thead><tr style="background:rgba(15,23,42,0.95);">
@@ -3460,16 +3459,16 @@ async function renderAdminPanel() {
         ];
         tabContent = `
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-                ${sectionCard('🔥 Firebase Status', fbRows.map(r => `
+                ${sectionCard('Firebase Status', fbRows.map(r => `
                     <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
                         <span style="color:#94a3b8;font-size:14px;">${r.label}</span>
                         <span style="font-weight:700;color:${r.ok ? '#34d399' : '#f87171'};font-size:14px;">${r.val}</span>
                     </div>`).join('') + `
                     <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
-                        <button class="btn-add" onclick="testFirebaseConnection()">🧪 בדוק חיבור</button>
-                        <button class="btn-refresh" onclick="loadFromCloud();renderContent();">🔄 רענן</button>
+                        <button class="btn-add" onclick="testFirebaseConnection()">בדוק חיבור</button>
+                        <button class="btn-refresh" onclick="loadFromCloud();renderContent();">רענן</button>
                     </div>`)}
-                ${sectionCard('🔑 API Keys', `
+                ${sectionCard('API Keys', `
                     ${[{ label: 'Firebase API Key', val: typeof firebaseConfig !== 'undefined' ? firebaseConfig?.apiKey : null }, { label: 'Google Calendar Key', val: typeof GOOGLE_API_KEY !== 'undefined' ? GOOGLE_API_KEY : null }].map(k => `
                         <div style="margin-bottom:14px;">
                             <div style="color:#64748b;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px;">${k.label}</div>
@@ -3477,9 +3476,9 @@ async function renderAdminPanel() {
                                 ${k.val ? k.val.substring(0, 12) + '•••••••••' : '—'}
                             </div>
                         </div>`).join('')}
-                    <p style="color:#64748b;font-size:12px;">🔒 המפתחות מוצגים חלקית</p>`)}
+                    <p style="color:#64748b;font-size:12px;">המפתחות מוצגים חלקית</p>`)}
             </div>
-            ${sectionCard('📋 Firebase Rules המומלצות', `
+            ${sectionCard('Firebase Rules המומלצות', `
                 <pre style="background:rgba(15,23,42,0.95);border-radius:10px;padding:16px;color:#34d399;font-size:13px;overflow-x:auto;border:1px solid rgba(52,211,153,0.15);margin:0;">{
 "rules": {
 "labs": { "$labCode": { ".read": true, ".write": true } },
@@ -3497,26 +3496,24 @@ async function renderAdminPanel() {
         tabContent = `
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
                 <div style="background:rgba(15,23,42,0.85);border:1px solid rgba(16,185,129,0.25);border-radius:16px;padding:30px;text-align:center;">
-                    <div style="font-size:52px;margin-bottom:14px;">💾</div>
                     <h4 style="color:#34d399;margin-bottom:8px;font-size:18px;">צור גיבוי</h4>
                     <p style="color:#64748b;font-size:13px;margin-bottom:20px;">ייצוא כל נתוני המערכת לקובץ JSON</p>
-                    <button class="btn-add" style="width:100%;padding:14px;font-size:15px;" onclick="backupDatabase()">💾 הורד גיבוי עכשיו</button>
+                    <button class="btn-add" style="width:100%;padding:14px;font-size:15px;" onclick="backupDatabase()">הורד גיבוי עכשיו</button>
                 </div>
                 <div style="background:rgba(15,23,42,0.85);border:1px solid rgba(99,102,241,0.25);border-radius:16px;padding:30px;text-align:center;">
-                    <div style="font-size:52px;margin-bottom:14px;">📥</div>
                     <h4 style="color:#a5b4fc;margin-bottom:8px;font-size:18px;">שחזר גיבוי</h4>
                     <p style="color:#64748b;font-size:13px;margin-bottom:20px;">טעינת נתונים מקובץ גיבוי קיים</p>
-                    <button class="btn-add" style="width:100%;padding:14px;font-size:15px;background:linear-gradient(135deg,#6366f1,#4f46e5);" onclick="restoreDatabase&&restoreDatabase()">📥 בחר קובץ לשחזור</button>
+                    <button class="btn-add" style="width:100%;padding:14px;font-size:15px;background:linear-gradient(135deg,#6366f1,#4f46e5);" onclick="restoreDatabase&&restoreDatabase()">בחר קובץ לשחזור</button>
                 </div>
             </div>
-            ${sectionCard('📊 ייצוא לפי מודול', `
+            ${sectionCard('ייצוא לפי מודול', `
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                     ${['experiments', 'inventory', 'equipment', 'orders', 'finances'].map(type => `
                         <button onclick="exportData('${type}')" style="padding:10px 18px;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#cbd5e1;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;" onmouseover="this.style.borderColor='#3b82f6';this.style.color='#7dd3fc'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.color='#cbd5e1'">
-                            📥 ${type}
+                            ${type}
                         </button>`).join('')}
                     <button onclick="exportDebugData&&exportDebugData()" style="padding:10px 18px;background:rgba(15,23,42,0.8);border:1px solid rgba(245,158,11,0.3);border-radius:10px;color:#fbbf24;cursor:pointer;font-size:13px;font-weight:600;">
-                        🐛 Debug Logs
+                        Debug Logs
                     </button>
                 </div>`)}
         `;
@@ -3531,21 +3528,21 @@ async function renderAdminPanel() {
 
         tabContent = `
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;">
-                ${statCard('🛡️', 'רמת אבטחה', 'ENTERPRISE', '#10b981', 'הגנה קריפטוגרפית פעילה')}
-                ${statCard('🔐', 'הצפנת סיסמאות', 'SHA-256', '#3b82f6', 'Web Crypto API')}
-                ${statCard('⏱️', 'תפוגת סשן', '15 דקות', '#8b5cf6', 'Auto Idle Timeout')}
-                ${statCard('🚫', 'נעילות מניעה', lockouts, lockouts > 0 ? '#ef4444' : '#10b981', 'Brute-Force Shield')}
+                ${statCard('רמת אבטחה', 'ENTERPRISE', '#10b981', 'הגנה קריפטוגרפית פעילה')}
+                ${statCard('הצפנת סיסמאות', 'SHA-256', '#3b82f6', 'Web Crypto API')}
+                ${statCard('תפוגת סשן', '15 דקות', '#8b5cf6', 'Auto Idle Timeout')}
+                ${statCard('נעילות מניעה', lockouts, lockouts > 0 ? '#ef4444' : '#10b981', 'Brute-Force Shield')}
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
-                ${sectionCard('🛡️ סטטוס מדיניות אבטחה', `
+                ${sectionCard('סטטוס מדיניות אבטחה', `
                     <div style="display:flex;flex-direction:column;gap:10px;">
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:rgba(15,23,42,0.6);border-radius:10px;border:1px solid rgba(16,185,129,0.2);">
-                            <span style="font-size:13px;color:#e2e8f0;">🔒 הצפנת SHA-256 בסיסמאות</span>
+                            <span style="font-size:13px;color:#e2e8f0;">הצפנת SHA-256 בסיסמאות</span>
                             ${badge('פעיל', '#10b981')}
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:rgba(15,23,42,0.6);border-radius:10px;border:1px solid rgba(16,185,129,0.2);">
-                            <span style="font-size:13px;color:#e2e8f0;">🛡️ הגנת Brute-Force & Rate Limiting (5 ניסיונות)</span>
+                            <span style="font-size:13px;color:#e2e8f0;">הגנת Brute-Force & Rate Limiting (5 ניסיונות)</span>
                             ${badge('פעיל', '#10b981')}
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:rgba(15,23,42,0.6);border-radius:10px;border:1px solid rgba(16,185,129,0.2);">
@@ -3553,19 +3550,19 @@ async function renderAdminPanel() {
                             ${badge('פעיל', '#10b981')}
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:rgba(15,23,42,0.6);border-radius:10px;border:1px solid rgba(16,185,129,0.2);">
-                            <span style="font-size:13px;color:#e2e8f0;">🧼 סינון תוכן זדוני (XSS Sanitizer)</span>
+                            <span style="font-size:13px;color:#e2e8f0;">סינון תוכן זדוני (XSS Sanitizer)</span>
                             ${badge('פעיל', '#10b981')}
                         </div>
                     </div>`)}
 
-                ${sectionCard('⚡ פעולות אבטחה מהירות', `
+                ${sectionCard('פעולות אבטחה מהירות', `
                     <div style="display:flex;flex-direction:column;gap:10px;">
                         <button class="btn-delete" style="padding:12px;font-size:13px;" onclick="
                             loginAttempts = {};
                             logSecurityEvent('SECURITY_SCAN', 'Security audit scan completed successfully');
                             alert('✅ סריקת אבטחה הושלמה! כל המנגנונים תקינים.');
                             renderAdminPanel();
-                        ">🧪 הרץ סריקת אבטחה</button>
+                        ">הרץ סריקת אבטחה</button>
                         <button class="btn-refresh" style="padding:12px;font-size:13px;background:rgba(239,68,68,0.2);border:1px solid #ef4444;color:#f87171;" onclick="
                             if(confirm('האם לנתק את כל החשבונות הפעילים ולנקות נעילות?')){
                                 loginAttempts = {};
@@ -3577,7 +3574,7 @@ async function renderAdminPanel() {
                     </div>`)}
             </div>
 
-            ${sectionCard(`📜 יומן אבטחה בזמן אמת (Security Audit Log - ${secLogs.length})`, `
+            ${sectionCard(`יומן אבטחה בזמן אמת (Security Audit Log - ${secLogs.length})`, `
                 <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);">
                     <table style="width:100%;border-collapse:collapse;">
                         <thead>
@@ -3610,10 +3607,10 @@ async function renderAdminPanel() {
     else if (adminActiveTab === 'activity') {
         const logs = (activityLog || []).slice(0, 60);
         const actionColors = { login: '#3b82f6', logout: '#6b7280', add: '#10b981', edit: '#f59e0b', delete: '#ef4444', backup: '#8b5cf6', admin_login: '#f97316' };
-        tabContent = sectionCard(`📜 יומן פעילות (${(activityLog || []).length} רשומות)`, `
+        tabContent = sectionCard(`יומן פעילות (${(activityLog || []).length} רשומות)`, `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
                 <span style="color:#64748b;font-size:13px;">מציג ${Math.min(60, logs.length)} אחרונות</span>
-                <button class="btn-refresh" onclick="exportDebugData&&exportDebugData()">📥 ייצא לוג</button>
+                <button class="btn-refresh" onclick="exportDebugData&&exportDebugData()">ייצא לוג</button>
             </div>
             ${logs.length === 0 ? '<div style="text-align:center;padding:40px;color:#64748b;">אין פעילות עדיין</div>' :
                 logs.map(log => {
@@ -3650,10 +3647,10 @@ async function renderAdminPanel() {
                         </button>
                     </div>
                     <div style="background:rgba(20,15,0,0.5);border:1px solid rgba(127,106,29,0.6);border-radius:12px;padding:22px;">
-                        <h5 style="color:#fde68a;margin:0 0 8px;font-size:15px;">🔄 איפוס מלא</h5>
+                        <h5 style="color:#fde68a;margin:0 0 8px;font-size:15px;">איפוס מלא</h5>
                         <p style="color:#64748b;font-size:13px;margin:0 0 16px;">מנקה localStorage ומאפס הגדרות. יצריך כניסה מחדש.</p>
                         <button onclick="if(confirm('איפוס מלא?')){localStorage.clear();location.reload();}" style="width:100%;padding:12px;background:rgba(61,48,0,0.5);border:1px solid #d97706;border-radius:9px;color:#fde68a;cursor:pointer;font-weight:700;font-size:14px;transition:all .2s;" onmouseover="this.style.background='rgba(61,48,0,0.8)'" onmouseout="this.style.background='rgba(61,48,0,0.5)'">
-                            🔄 איפוס מלא
+                            איפוס מלא
                         </button>
                     </div>
                 </div>
@@ -3666,11 +3663,11 @@ async function renderAdminPanel() {
     c.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
             <div>
-                <h2 style="font-size:24px;font-weight:900;margin:0 0 4px;color:#f1f5f9;">👑 פאנל ניהול מערכת</h2>
+                <h2 style="font-size:24px;font-weight:900;margin:0 0 4px;color:#f1f5f9;">פאנל ניהול מערכת</h2>
                 <p style="color:#475569;font-size:13px;margin:0;">BIOLAB Admin · ${labCode || '—'} · ${new Date().toLocaleString('he-IL')}</p>
             </div>
             <div style="display:flex;gap:8px;">
-                <button class="btn-refresh" onclick="renderAdminPanel()">🔄 רענן</button>
+                <button class="btn-refresh" onclick="renderAdminPanel()">רענן</button>
             </div>
         </div>
         ${tabBar}
@@ -4475,25 +4472,14 @@ function renderFilters(category) {
 function renderTabContent(category) {
     const filteredData = getFilteredData(category);
     const titles = {
-        experiments: translations[currentLanguage]?.experiments || '🧪 ניסויים',
-        inventory: translations[currentLanguage]?.inventory || '📦 מלאי',
-        orders: translations[currentLanguage]?.orders || '🚚 הזמנות',
-        equipment: translations[currentLanguage]?.equipment || '⚙️ ציוד',
-        schedules: translations[currentLanguage]?.schedules || '📅 לוחות זמנים',
-        maintenance: translations[currentLanguage]?.maintenance || '🔧 תחזוקה',
+        experiments: translations[currentLanguage]?.experiments || 'ניסויים',
+        inventory: translations[currentLanguage]?.inventory || 'מלאי',
+        orders: translations[currentLanguage]?.orders || 'הזמנות',
+        equipment: translations[currentLanguage]?.equipment || 'ציוד',
+        schedules: translations[currentLanguage]?.schedules || 'לוחות זמנים',
+        maintenance: translations[currentLanguage]?.maintenance || 'תחזוקה',
         safety: translations[currentLanguage]?.safety || '⚠️ בטיחות',
-        finances: translations[currentLanguage]?.finances || '💰 פיננסים'
-    };
-
-    const categoryEmojis = {
-        experiments: '🧪',
-        inventory: '📦',
-        orders: '🚚',
-        equipment: '⚙️',
-        schedules: '📅',
-        maintenance: '🔧',
-        safety: '⚠️',
-        finances: '💰'
+        finances: translations[currentLanguage]?.finances || 'פיננסים'
     };
 
     const categoryColors = {
@@ -4509,7 +4495,6 @@ function renderTabContent(category) {
 
     const color = categoryColors[category] || '#3b82f6';
     const title = titles[category] || category;
-    const emoji = categoryEmojis[category] || '📄';
     const cleanTitle = title.replace(/^[\u{1F300}-\u{1F9FF}]\s*/u, '');
     const financeTotals = category === 'finances' ? {
         expenses: finances.filter(x => x.type === 'expense').reduce((sum, x) => sum + (parseFloat(x.amount) || 0), 0),
@@ -4654,7 +4639,7 @@ async function editExperiment(category, index) {
     if (typeof category === 'number') { index = category; category = 'experiments'; }
     const item = experiments[index];
     const fields = buildExperimentFields(item);
-    openRichEditModal(t('edit') + ' ' + t('experiments') + ' 🧪', fields, async (data) => {
+    openRichEditModal(t('edit') + ' ' + t('experiments') + '', fields, async (data) => {
         experiments[index] = { ...item, ...data };
         await saveToCloud();
         renderContent();
@@ -4665,7 +4650,7 @@ async function editExperiment(category, index) {
 async function editInventory(category, index) {
     if (typeof category === 'number') { index = category; category = 'inventory'; }
     const item = inventory[index];
-    openRichEditModal('עריכת חומר 📦', buildInventoryFields(item), async (data) => {
+    openRichEditModal('עריכת חומר', buildInventoryFields(item), async (data) => {
         const form = readInventoryFormData(data);
         const msdsFile = data.msds_base64 || item.msdsFile;
         const msdsName = data.msds_filename || item.msdsName;
@@ -4702,7 +4687,7 @@ async function editOrder(category, index) {
         },
         { key: 'notes', label: t('notes'), type: 'textarea', value: item.notes || '' }
     ];
-    openRichEditModal(t('edit') + ' ' + t('orders') + ' 🚚', fields, async (data) => {
+    openRichEditModal(t('edit') + ' ' + t('orders') + '', fields, async (data) => {
         orders[index] = { ...item, ...data, price: parseFloat(data.price) || 0 };
         await saveToCloud();
         renderContent();
@@ -4724,7 +4709,7 @@ async function editEquipment(category, index) {
         },
         { key: 'usageHours', label: t('usageHours'), type: 'number', value: item.usageHours || 0 }
     ];
-    openRichEditModal(t('edit') + ' ' + t('equipment') + ' ⚙️', fields, async (data) => {
+    openRichEditModal(t('edit') + ' ' + t('equipment') + '', fields, async (data) => {
         equipment[index] = { ...item, ...data, usageHours: parseFloat(data.usageHours) || 0 };
         await saveToCloud();
         renderContent();
@@ -4740,7 +4725,7 @@ async function editSchedule(category, index) {
         { key: 'date', label: 'תאריך', type: 'date', value: item.date },
         { key: 'time', label: 'שעה', type: 'time', value: item.time }
     ];
-    openRichEditModal('עריכת לוח זמנים 📅', fields, async (data) => {
+    openRichEditModal('עריכת לוח זמנים', fields, async (data) => {
         schedules[index] = { ...item, ...data };
         await saveToCloud();
         renderContent();
@@ -4762,7 +4747,7 @@ async function editMaintenance(category, index) {
         },
         { key: 'notes', label: 'הערות טיפול', type: 'textarea', value: item.notes || '' }
     ];
-    openRichEditModal('עריכת תחזוקה 🔧', fields, async (data) => {
+    openRichEditModal('עריכת תחזוקה', fields, async (data) => {
         maintenance[index] = { ...item, ...data };
         await saveToCloud();
         renderContent();
@@ -4808,7 +4793,7 @@ async function editFinances(category, index) {
         },
         { key: 'approved', label: 'מאושר?', type: 'checkbox', value: item.approved }
     ];
-    openRichEditModal('עריכת תנועה פיננסית 💰', fields, async (data) => {
+    openRichEditModal('עריכת תנועה פיננסית', fields, async (data) => {
         finances[index] = {
             ...item,
             ...data,
@@ -4890,7 +4875,7 @@ async function editPriceQuote(index) {
             ]
         }
     ];
-    openRichEditModal('עריכת הצעת מחיר 💵', fields, async (data) => {
+    openRichEditModal('עריכת הצעת מחיר', fields, async (data) => {
         priceQuotes[index] = { ...quote, ...data, amount: parseFloat(data.amount) || 0, quantity: Math.max(1, parseInt(data.quantity, 10) || 1) };
         await saveToCloud();
         renderContent();
@@ -5003,7 +4988,7 @@ async function activateLegacyUser(username) {
 // שינוי סיסמה עצמי
 function changeMyPassword() {
     if (!firebaseAuth || !firebaseAuth.currentUser) { alert('לא מחובר.'); return; }
-    openRichEditModal('🔑 שינוי סיסמה', [
+    openRichEditModal('שינוי סיסמה', [
         { key: 'oldPassword', label: 'סיסמה נוכחית', type: 'password', required: true, value: '' },
         { key: 'newPassword', label: 'סיסמה חדשה (לפחות 8 תווים)', type: 'password', required: true, value: '' },
         { key: 'confirmPassword', label: 'אימות סיסמה חדשה', type: 'password', required: true, value: '' }
@@ -5042,16 +5027,16 @@ function renderLabUsersPanel() {
             <td style="padding:12px 14px;">
                 ${uname !== currentUser.username ? `
                     <select onchange="updateLabUserRole('${uname}', this.value)" style="padding:4px 8px;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.15);border-radius:7px;color:white;font-size:12px;">
-                        <option value="engineer" ${u.role === 'engineer' ? 'selected' : ''}>🛠️ ${t('engineerRoleOpt') || 'מהנדס'}</option>
-                        <option value="chemist" ${u.role === 'chemist' ? 'selected' : ''}>🧪 ${t('chemistRoleOpt') || 'כימאי'}</option>
-                        <option value="finance" ${u.role === 'finance' ? 'selected' : ''}>💰 ${t('financeRoleOpt') || 'כספים'}</option>
-                        <option value="lab_manager" ${u.role === 'lab_manager' ? 'selected' : ''}>👑 ${t('labManagerRoleOpt') || 'מנהל מעבדה'}</option>
+                        <option value="engineer" ${u.role === 'engineer' ? 'selected' : ''}>${t('engineerRoleOpt') || 'מהנדס'}</option>
+                        <option value="chemist" ${u.role === 'chemist' ? 'selected' : ''}>${t('chemistRoleOpt') || 'כימאי'}</option>
+                        <option value="finance" ${u.role === 'finance' ? 'selected' : ''}>${t('financeRoleOpt') || 'כספים'}</option>
+                        <option value="lab_manager" ${u.role === 'lab_manager' ? 'selected' : ''}>${t('labManagerRoleOpt') || 'מנהל מעבדה'}</option>
                     </select>
                 ` : badge(u.role === 'lab_manager' ? t('labManagerBadge') : u.role || '—', '#f59e0b')}
             </td>
             <td style="padding:12px 14px;">
                 ${uname !== currentUser.username ? `
-                    ${!u.uid ? `<button onclick="activateLegacyUser('${uname}')" title="משתמש ישן ללא חשבון Firebase" style="padding:5px 12px;margin-inline-end:6px;background:#f59e0b22;border:1px solid #f59e0b66;border-radius:7px;color:#fbbf24;cursor:pointer;font-size:12px;">🔑 הפעל חשבון</button>` : ''}<button onclick="deleteLabUser('${uname}')" style="padding:5px 12px;background:transparent;border:1px solid #ef444466;border-radius:7px;color:#f87171;cursor:pointer;font-size:12px;transition:all .2s;" onmouseover="this.style.background='#ef444422'" onmouseout="this.style.background='transparent'">🗑️ ${t('delete')}</button>`
+                    ${!u.uid ? `<button onclick="activateLegacyUser('${uname}')" title="משתמש ישן ללא חשבון Firebase" style="padding:5px 12px;margin-inline-end:6px;background:#f59e0b22;border:1px solid #f59e0b66;border-radius:7px;color:#fbbf24;cursor:pointer;font-size:12px;">הפעל חשבון</button>` : ''}<button onclick="deleteLabUser('${uname}')" style="padding:5px 12px;background:transparent;border:1px solid #ef444466;border-radius:7px;color:#f87171;cursor:pointer;font-size:12px;transition:all .2s;" onmouseover="this.style.background='#ef444422'" onmouseout="this.style.background='transparent'">🗑️ ${t('delete')}</button>`
             : badge(t('youBadge'), '#64748b')}
             </td>
         </tr>`).join('');
@@ -5062,10 +5047,10 @@ function renderLabUsersPanel() {
                 <h2 style="font-size:22px;font-weight:900;margin:0 0 4px;color:#f1f5f9;">${t('labUsers')}</h2>
                 <p style="color:#475569;font-size:13px;margin:0;">${t('labManagementSubtitle')}: <strong style="color:#7dd3fc;">${labCode}</strong> · ${Object.keys(labUsersList).length} ${t('usersCountSuffix')}</p>
             </div>
-            <button class="btn-refresh" onclick="loadLabUsers().then(()=>renderContent())">🔄 ${t('refresh')}</button>
+            <button class="btn-refresh" onclick="loadLabUsers().then(()=>renderContent())">${t('refresh')}</button>
         </div>
 
-        ${sectionCard(`👥 ${t('labUsersListTitle')} (${Object.keys(labUsersList).length})`, `
+        ${sectionCard(`${t('labUsersListTitle')} (${Object.keys(labUsersList).length})`, `
             <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);">
                 <table style="width:100%;border-collapse:collapse;">
                     <thead><tr style="background:rgba(15,23,42,0.95);">
@@ -5091,10 +5076,10 @@ function renderLabUsersPanel() {
                                 <td style="padding:12px 14px;color:#cbd5e1;">${sanitizeHTML(u.name || '—')}</td>
                                 <td style="padding:12px 14px;">
                                     <select id="pendingRole_${uname}" style="padding:6px 10px;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:white;font-size:12px;">
-                                        <option value="engineer" ${u.role === 'engineer' ? 'selected' : ''}>🛠️ ${t('engineerRoleOpt') || 'מהנדס'}</option>
-                                        <option value="chemist" ${u.role === 'chemist' ? 'selected' : ''}>🧪 ${t('chemistRoleOpt') || 'כימאי'}</option>
-                                        <option value="finance" ${u.role === 'finance' ? 'selected' : ''}>💰 ${t('financeRoleOpt') || 'כספים'}</option>
-                                        <option value="lab_manager" ${u.role === 'lab_manager' ? 'selected' : ''}>👑 ${t('labManagerRoleOpt') || 'מנהל מעבדה'}</option>
+                                        <option value="engineer" ${u.role === 'engineer' ? 'selected' : ''}>${t('engineerRoleOpt') || 'מהנדס'}</option>
+                                        <option value="chemist" ${u.role === 'chemist' ? 'selected' : ''}>${t('chemistRoleOpt') || 'כימאי'}</option>
+                                        <option value="finance" ${u.role === 'finance' ? 'selected' : ''}>${t('financeRoleOpt') || 'כספים'}</option>
+                                        <option value="lab_manager" ${u.role === 'lab_manager' ? 'selected' : ''}>${t('labManagerRoleOpt') || 'מנהל מעבדה'}</option>
                                     </select>
                                 </td>
                                 <td style="padding:12px 14px;display:flex;gap:8px;">
@@ -5384,7 +5369,7 @@ function renderContent() {
 
             case 'equipment-usage':
                 content = `
-                    <h2 style="margin-bottom: 20px;">📊 ${t('equipmentUsage')}</h2>
+                    <h2 style="margin-bottom: 20px;">${t('equipmentUsage')}</h2>
                     ${renderFilters('equipment')}
                     <div class="grid grid-2">
                         ${equipment.slice(0, 10).map((item, i) => `
@@ -5401,7 +5386,7 @@ function renderContent() {
 
             case 'shopping-list':
                 content = `
-                    <h2 style="margin-bottom: 20px;">${t('shoppingList') || '🛒 Shopping List'}</h2>
+                    <h2 style="margin-bottom: 20px;">${t('shoppingList') || 'Shopping List'}</h2>
                     <div class="card" style="max-width: 900px; margin: 0 auto;">
                         <div class="form-grid">
                             <input type="text" id="newShoppingItem" placeholder="שם הפריט *">
@@ -5411,8 +5396,8 @@ function renderContent() {
                         </div>
                         <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
                             <button class="btn-add" style="background:#3b82f6;width:auto;" onclick="addShoppingItem('shopping')">➕ הוסף לרשימת קניות</button>
-                            <button class="btn-add" style="background:#eab308;color:#1e293b;width:auto;" onclick="addShoppingItem('wish')">✨ הוסף למשאלות</button>
-                            <button class="btn-refresh" style="width:auto;" onclick="clearBoughtItems()">🧹 נקה פריטים שנקנו</button>
+                            <button class="btn-add" style="background:#eab308;color:#1e293b;width:auto;" onclick="addShoppingItem('wish')">${uiIcon('plus')} הוסף למשאלות</button>
+                            <button class="btn-refresh" style="width:auto;" onclick="clearBoughtItems()">נקה פריטים שנקנו</button>
                         </div>
                         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
                             <div class="stat-card" style="flex:1;min-width:150px;"><p>פריטים פתוחים</p><h3>${shoppingListItems.filter(x => x.status !== 'bought').length}</h3></div>
@@ -5422,25 +5407,25 @@ function renderContent() {
                             ${shoppingListItems.length > 0 ? shoppingListItems.map((item, i) => {
                                 let bgColor = 'rgba(15,23,42,0.5)';
                                 let borderColor = '#1e293b';
-                                let label = '';
+                                let statusLabel = '';
                                 
                                 if (item.status === 'wish') {
                                     bgColor = 'rgba(234, 179, 8, 0.1)';
                                     borderColor = '#eab308';
-                                    label = '✨';
+                                    statusLabel = t('wishList');
                                 } else if (item.status === 'shopping') {
                                     bgColor = 'rgba(59, 130, 246, 0.1)';
                                     borderColor = '#3b82f6';
-                                    label = '🛒';
+                                    statusLabel = t('shoppingList');
                                 } else if (item.status === 'bought') {
                                     bgColor = 'rgba(34, 197, 94, 0.1)';
                                     borderColor = '#22c55e';
-                                    label = '✅';
+                                    statusLabel = uiIcon('check');
                                 }
                                 
                                 return `
                                     <li style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:${bgColor};border:1px solid ${borderColor};padding:12px 15px;border-radius:8px;">
-                                        <div style="${item.status === 'bought' ? 'text-decoration:line-through;color:#9ca3af;' : 'font-weight:500;'}">${label} ${sanitizeHTML(item.name || item)} <span style="color:#94a3b8;font-size:12px;">× ${item.quantity || 1}${item.category ? ' · ' + sanitizeHTML(item.category) : ''}${item.estimatedPrice ? ' · ' + ((parseFloat(item.estimatedPrice)||0)*(parseFloat(item.quantity)||1)).toLocaleString('he-IL') + ' ₪' : ''}</span></div>
+                                        <div style="${item.status === 'bought' ? 'text-decoration:line-through;color:#9ca3af;' : 'font-weight:500;'}">${sanitizeHTML(item.name || item)}${statusLabel ? ` <span class="shopping-status">${statusLabel}</span>` : ''} <span style="color:#94a3b8;font-size:12px;">× ${item.quantity || 1}${item.category ? ' · ' + sanitizeHTML(item.category) : ''}${item.estimatedPrice ? ' · ' + ((parseFloat(item.estimatedPrice)||0)*(parseFloat(item.quantity)||1)).toLocaleString('he-IL') + ' ₪' : ''}</span></div>
                                         <div style="display: flex; gap: 8px;">
                                             ${item.status !== 'bought' ? `<button class="btn-refresh" style="padding: 5px 10px; margin: 0; background: #22c55e;" onclick="markAsBought(${i})">✅</button>` : ''}
                                             <button class="btn-refresh" style="padding:5px 10px;margin:0;" onclick="editShoppingItem(${i})">✏️</button>
@@ -5466,13 +5451,13 @@ function renderContent() {
                         ${priceQuotes.length > 0 ? priceQuotes.map((quote, i) => `
                             <div class="card">
                                 <h4>${sanitizeHTML(quote.client || (t('client') + ' ' + (i + 1)))}</h4>
-                                <p style="margin-top:8px;">📦 ${sanitizeHTML(quote.itemName || 'פריט לא צוין')} · כמות ${quote.quantity || 1}</p>
+                                <p style="margin-top:8px;">${sanitizeHTML(quote.itemName || 'פריט לא צוין')} · כמות ${quote.quantity || 1}</p>
                                 <p style="font-size:20px;font-weight:800;color:#7dd3fc;">סה״כ: ${(parseFloat(quote.amount)||0).toLocaleString('he-IL')} ₪</p>
                                 ${quote.validUntil ? `<p>בתוקף עד: ${sanitizeHTML(quote.validUntil)}</p>` : ''}
                                 <p>${t('status')}: <strong>${quote.status === 'approved' ? '✅ אושר' : quote.status === 'rejected' ? '❌ נדחה' : '⏳ ממתין לתשובת לקוח'}</strong>${quote.sentAt ? ' · נשלח' : ''}</p>
                                 ${quote.notes ? `<p style="color:#94a3b8;">${sanitizeHTML(quote.notes)}</p>` : ''}
                                 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
-                                    <button class="btn-add" style="width:auto;" onclick="sendPriceQuote(${i})">📤 שלח הצעה</button>
+                                    <button class="btn-add" style="width:auto;" onclick="sendPriceQuote(${i})">שלח הצעה</button>
                                     <button class="btn-refresh" onclick="editPriceQuote(${i})">✏️ ${t('edit')}</button>
                                     ${quote.status !== 'approved' ? `<button class="btn-refresh" style="background:#059669;" onclick="setPriceQuoteStatus(${i},'approved')">✅ סמן כאושר</button>` : ''}
                                     ${quote.status !== 'rejected' ? `<button class="btn-refresh" style="background:#b91c1c;" onclick="setPriceQuoteStatus(${i},'rejected')">❌ סמן כנדחה</button>` : ''}
@@ -5486,7 +5471,7 @@ function renderContent() {
 
             case 'reports':
                 content = `
-                    <h2 style="margin-bottom: 20px;">📊 ${t('reports')}</h2>
+                    <h2 style="margin-bottom: 20px;">${t('reports')}</h2>
                     <div class="stats-grid">
                         <div class="stat-card"><p>${t('experiments')}</p><h3>${experiments.length}</h3></div>
                         <div class="stat-card"><p>${t('inventory')}</p><h3>${inventory.length}</h3></div>
@@ -5494,7 +5479,7 @@ function renderContent() {
                         <div class="stat-card"><p>${t('orders')}</p><h3>${orders.length}</h3></div>
                     </div>
                     <div class="card" style="margin-top: 20px;">
-                        <h3>📈 ${t('summaryFinancial')}</h3>
+                        <h3>${t('summaryFinancial')}</h3>
                         <p style="margin-top: 15px;">
                             ${t('totalIncome')}: ${finances.filter(f => f.type === 'income').reduce((s, f) => s + parseFloat(f.amount || 0), 0)}₪<br>
                             ${t('totalExpenses')}: ${finances.filter(f => f.type === 'expense').reduce((s, f) => s + parseFloat(f.amount || 0), 0)}₪
@@ -5508,12 +5493,12 @@ function renderContent() {
                     <h2 style="margin-bottom: 20px;">${t('exportData')}</h2>
                     ${renderOfficeCsvPanel()}
                     <div class="grid grid-3">
-                        <button class="btn-add" onclick="exportData('experiments')">🧪 ${t('exportExperiments')}</button>
-                        <button class="btn-add" onclick="exportData('inventory')">📦 ${t('exportInventory')}</button>
-                        <button class="btn-add" onclick="exportData('equipment')">⚙️ ${t('exportEquipment')}</button>
-                        <button class="btn-add" onclick="exportData('orders')">🚚 ${t('export')}</button>
-                        <button class="btn-add" onclick="exportData('finances')">💰 ${t('exportFinances')}</button>
-                        <button class="btn-add" onclick="exportDebugData()">🐛 ${t('exportDebugData')}</button>
+                        <button class="btn-add" onclick="exportData('experiments')">${t('exportExperiments')}</button>
+                        <button class="btn-add" onclick="exportData('inventory')">${t('exportInventory')}</button>
+                        <button class="btn-add" onclick="exportData('equipment')">${t('exportEquipment')}</button>
+                        <button class="btn-add" onclick="exportData('orders')">${t('export')}${currentLanguage === 'he' ? ' ' : ': '}${t('orders')}</button>
+                        <button class="btn-add" onclick="exportData('finances')">${t('exportFinances')}</button>
+                        <button class="btn-add" onclick="exportDebugData()">${t('exportDebugData')}</button>
                     </div>
                 `;
                 break;
@@ -5558,34 +5543,34 @@ function renderContent() {
 
             case 'settings':
                 content = `
-                    <h2 style="margin-bottom: 20px;">⚙️ ${t('settings')}</h2>
+                    <h2 style="margin-bottom: 20px;">${t('settings')}</h2>
                     <div class="card" style="margin-bottom: 16px;">
-                        <h3>🌐 ${t('language') || 'שפה'}</h3>
+                        <h3>${t('language') || 'שפה'}</h3>
                         <p style="color:#94a3b8;font-size:13px;margin:4px 0 12px;">בחר את שפת הממשק / Choose interface language:</p>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                            <button class="lang-btn ${currentLanguage === 'he' ? 'active' : ''}" data-lang="he" onclick="changeLanguage('he')">🇮🇱 עברית</button>
-                            <button class="lang-btn ${currentLanguage === 'en' ? 'active' : ''}" data-lang="en" onclick="changeLanguage('en')">🇺🇸 English</button>
-                            <button class="lang-btn ${currentLanguage === 'ru' ? 'active' : ''}" data-lang="ru" onclick="changeLanguage('ru')">🇷🇺 Русский</button>
-                            <button class="lang-btn ${currentLanguage === 'ar' ? 'active' : ''}" data-lang="ar" onclick="changeLanguage('ar')">🇸🇦 العربية</button>
+                            <button class="lang-btn ${currentLanguage === 'he' ? 'active' : ''}" data-lang="he" onclick="changeLanguage('he')">עברית</button>
+                            <button class="lang-btn ${currentLanguage === 'en' ? 'active' : ''}" data-lang="en" onclick="changeLanguage('en')">English</button>
+                            <button class="lang-btn ${currentLanguage === 'ru' ? 'active' : ''}" data-lang="ru" onclick="changeLanguage('ru')">Русский</button>
+                            <button class="lang-btn ${currentLanguage === 'ar' ? 'active' : ''}" data-lang="ar" onclick="changeLanguage('ar')">العربية</button>
                         </div>
                     </div>
                     <div class="card" style="margin-bottom: 16px;">
-                        <h3>🐛 ${t('debugConsole') || 'מסוף דיבאג'}</h3>
+                        <h3>${t('debugConsole') || 'מסוף דיבאג'}</h3>
                         <p style="color:#94a3b8;font-size:13px;margin:4px 0 12px;">צפייה בלוגים טכניים ודיבאג בזמן אמת של המערכת:</p>
-                        <button class="btn-refresh" onclick="toggleDebug()" style="background: linear-gradient(135deg,#6366f1,#4f46e5); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer;">🐞 פתח/סגור מסוף דיבאג (Debug Console)</button>
+                        <button class="btn-refresh" onclick="toggleDebug()" style="background: linear-gradient(135deg,#6366f1,#4f46e5); color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer;">פתח/סגור מסוף דיבאג (Debug Console)</button>
                     </div>
                     <div class="card" style="margin-bottom: 16px;">
-                        <h3>🎨 ${t('appearance')}</h3>
-                        <button class="btn-refresh" onclick="toggleTheme()" style="margin-top: 10px;">🌓 ${t('toggleMode')}</button>
+                        <h3>${t('appearance')}</h3>
+                        <button class="btn-refresh" onclick="toggleTheme()" style="margin-top: 10px;">${uiIcon('contrast')} ${t('toggleMode')}</button>
                     </div>
                     <div class="card">
-                        <h3>🔔 ${t('notifications')}</h3>
+                        <h3>${t('notifications')}</h3>
                         <label style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
                             <input type="checkbox" checked> ${t('showNotifications')}
                         </label>
                     </div>
                     <div class="card" style="margin-top: 16px;">
-                        <h3>📜 Credits</h3>
+                        <h3>Credits</h3>
                         <button class="btn-refresh" onclick="toggleCredits()" style="margin-top: 10px;">Show/Hide Credits</button>
                     </div>
                 `;
@@ -5725,10 +5710,10 @@ function openCalendarModal(dateStr) {
 <div>
 <label style="font-size:11px;color:#64748b;letter-spacing:1px;display:block;margin-bottom:8px;">${t('typeLabel')}</label>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-${[['ניסוי', '#3b82f6', '🔬', t('eventTypeExperiment')], ['פגישה', '#10b981', '🤝', t('eventTypeMeeting')], ['תחזוקה', '#f59e0b', '🔧', t('eventTypeMaintenance')], ['משימה', '#06b6d4', '✅', t('eventTypeTask')], ['אחר', '#8b5cf6', '📌', t('eventTypeOther')]].map(([val, c, ic, label]) => `
+${[['ניסוי', '#3b82f6', '', t('eventTypeExperiment')], ['פגישה', '#10b981', '', t('eventTypeMeeting')], ['תחזוקה', '#f59e0b', '', t('eventTypeMaintenance')], ['משימה', '#06b6d4', '✅', t('eventTypeTask')], ['אחר', '#8b5cf6', '', t('eventTypeOther')]].map(([val, c, ic, label]) => `
     <label style="cursor:pointer;">
     <input type="radio" name="calType" value="${val}" style="display:none;" ${val === 'פגישה' ? 'checked' : ''}>
-    <span class="calTypeBtn" data-color="${c}" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;border:2px solid ${val === 'פגישה' ? c : '#374151'};background:${val === 'פגישה' ? c + '20' : 'transparent'};color:${val === 'פגישה' ? c : '#9ca3af'};transition:all 0.15s;">${ic} ${label}</span>
+    <span class="calTypeBtn" data-color="${c}" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;border:2px solid ${val === 'פגישה' ? c : '#374151'};background:${val === 'פגישה' ? c + '20' : 'transparent'};color:${val === 'פגישה' ? c : '#9ca3af'};transition:all 0.15s;">${ic ? ic + ' ' : ''}${label}</span>
     </label>`).join('')}
 </div>
 </div>
@@ -5886,15 +5871,15 @@ function renderCalendarPage() {
 <button onclick="setDayBookMode('lab')" style="padding:5px 12px;border:none;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;transition:all 0.2s;background:${dayBookMode === 'lab' ? 'rgba(16,185,129,0.2)' : 'transparent'};color:${dayBookMode === 'lab' ? '#34d399' : '#94a3b8'};border:1px solid ${dayBookMode === 'lab' ? 'rgba(16,185,129,0.3)' : 'transparent'};">${t('labBook')}</button>
 </div>
 
-<span style="font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.25);">👤 ${currentUser.name}</span>
-${pending.length > 0 ? `<span onclick="document.getElementById('invPanel').scrollIntoView({behavior:'smooth'})" style="font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(251,191,36,0.15);color:#fbbf24;border:1px solid rgba(251,191,36,0.3);cursor:pointer;animation:pulse 2s infinite;">📨 ${pending.length} ${t('pendingInvites')}</span>` : ''}
+<span style="font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.25);">${currentUser.name}</span>
+${pending.length > 0 ? `<span onclick="document.getElementById('invPanel').scrollIntoView({behavior:'smooth'})" style="font-size:11px;padding:3px 10px;border-radius:20px;background:rgba(251,191,36,0.15);color:#fbbf24;border:1px solid rgba(251,191,36,0.3);cursor:pointer;animation:pulse 2s infinite;">${pending.length} ${t('pendingInvites')}</span>` : ''}
 </div>
 <div style="display:flex;gap:8px;align-items:center;">
 <button onclick="calendarDate=new Date(${yr},${mo - 1},1);renderContent()" style="width:34px;height:34px;background:#1e2433;border:1px solid #2d3748;border-radius:8px;color:#e2e8f0;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">‹</button>
 <span style="font-weight:700;font-size:16px;color:#60a5fa;min-width:120px;text-align:center;">${MONTH_HE[mo]} ${yr}</span>
 <button onclick="calendarDate=new Date(${yr},${mo + 1},1);renderContent()" style="width:34px;height:34px;background:#1e2433;border:1px solid #2d3748;border-radius:8px;color:#e2e8f0;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">›</button>
 <button onclick="calendarDate=new Date();selectedCalendarDay=new Date().toISOString().split('T')[0];renderContent()" style="padding:7px 14px;background:#1e2433;border:1px solid #2d3748;border-radius:8px;color:#e2e8f0;cursor:pointer;font-size:12px;">${t('today')}</button>
-<button onclick="loadAllCalendars().then(()=>renderContent())" style="padding:7px 10px;background:#1e2433;border:1px solid #2d3748;border-radius:8px;color:#e2e8f0;cursor:pointer;font-size:13px;" title="${t('refresh')}">🔄</button>
+<button onclick="loadAllCalendars().then(()=>renderContent())" style="padding:7px 10px;background:#1e2433;border:1px solid #2d3748;border-radius:8px;color:#e2e8f0;cursor:pointer;font-size:13px;" aria-label="${t('refresh')}" title="${t('refresh')}">${uiIcon('refresh')}</button>
 <button onclick="openCalendarModal('${todayStr}')" style="padding:7px 16px;background:linear-gradient(135deg,#3b82f6,#2563eb);border:none;border-radius:8px;color:white;cursor:pointer;font-weight:700;font-size:13px;">➕ ${t('newEvent')}</button>
 </div>
 </div>
@@ -5929,7 +5914,6 @@ ${cells}
 <div style="padding:12px;max-height:280px;overflow-y:auto;">
     ${selEvents.length === 0
             ? `<div style="text-align:center;padding:24px 12px;color:#4b5563;">
-        <div style="font-size:28px;margin-bottom:8px;">📭</div>
         <div style="font-size:12px;">${t('noEventsToday')}</div>
         <div style="font-size:11px;margin-top:4px;color:#374151;">${t('clickPlusToAdd')}</div>
         </div>`
@@ -5938,12 +5922,12 @@ ${cells}
         <div style="flex:1;min-width:0;">
             <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${e.title}</div>
             <div style="font-size:11px;color:#64748b;margin-top:3px;display:flex;align-items:center;gap:6px;">
-            ${e.time ? `<span>🕐 ${e.time}</span>` : ''}
+            ${e.time ? `<span>${e.time}</span>` : ''}
             <span style="padding:1px 7px;border-radius:999px;background:${TYPE_COLORS[e.type] || '#8b5cf6'}18;color:${TYPE_COLORS[e.type] || '#8b5cf6'};font-size:10px;">${TYPE_LABELS[e.type] || e.type}</span>
-            ${e._sharedFrom ? `<span style="color:#6b7280;font-size:10px;">👥 ${e._sharedFrom}</span>` : ''}
+            ${e._sharedFrom ? `<span style="color:#6b7280;font-size:10px;">${e._sharedFrom}</span>` : ''}
             </div>
             ${e.notes ? `<div style="font-size:11px;color:#9ca3af;margin-top:4px;">${e.notes}</div>` : ''}
-            ${(e.invitees && e.invitees.length > 0) ? `<div style="font-size:10px;color:#64748b;margin-top:4px;">📨 ${e.invitees.map(u => { const st = (e.inviteStatus || {})[u] || 'pending'; const ic = st === 'accepted' ? '✓' : st === 'declined' ? '✕' : '⏳'; return ic + ' ' + u; }).join(' · ')}</div>` : ''}
+            ${(e.invitees && e.invitees.length > 0) ? `<div style="font-size:10px;color:#64748b;margin-top:4px;">${e.invitees.map(u => { const st = (e.inviteStatus || {})[u] || 'pending'; const ic = st === 'accepted' ? '✓' : st === 'declined' ? '✕' : '⏳'; return ic + ' ' + u; }).join(' · ')}</div>` : ''}
         </div>
         ${!e._sharedFrom ? `<button onclick="deleteCalendarEvent(${e.id})" style="background:none;border:none;color:#4b5563;cursor:pointer;font-size:14px;padding:2px;flex-shrink:0;transition:color 0.15s;" onmouseover="this.style.color='#ef4444'" onmouseout="this.style.color='#4b5563'">🗑</button>` : ''}
         </div>`).join('')}
@@ -5954,13 +5938,13 @@ ${cells}
 ${pending.length > 0 ? `
 <div id="invPanel" style="background:#131929;border-radius:14px;border:1px solid rgba(251,191,36,0.2);overflow:hidden;">
 <div style="padding:12px 16px;background:#0f1624;border-bottom:1px solid rgba(251,191,36,0.15);">
-    <span style="font-size:13px;font-weight:700;color:#fbbf24;">📨 ${t('pendingInvites')} (${pending.length})</span>
+    <span style="font-size:13px;font-weight:700;color:#fbbf24;">${t('pendingInvites')} (${pending.length})</span>
 </div>
 <div style="padding:12px;max-height:220px;overflow-y:auto;">
     ${pending.map(e => `
     <div style="padding:10px;border-radius:10px;background:rgba(251,191,36,0.04);margin-bottom:8px;border:1px solid rgba(251,191,36,0.1);">
         <div style="font-weight:700;font-size:13px;">${e.title}</div>
-        <div style="font-size:11px;color:#64748b;margin:4px 0;">📅 ${e.date}${e.time ? ' · ' + e.time : ''} · ${t('fromUser')} ${e._from}</div>
+        <div style="font-size:11px;color:#64748b;margin:4px 0;">${e.date}${e.time ? ' · ' + e.time : ''} · ${t('fromUser')} ${e._from}</div>
         ${e.notes ? `<div style="font-size:11px;color:#9ca3af;margin-bottom:8px;">${e.notes}</div>` : ''}
         <div style="display:flex;gap:6px;margin-top:8px;">
         <button onclick="respondToInvite('${e._from}',${e.id},'accepted')" style="flex:1;padding:7px;background:#10b981;border:none;border-radius:7px;color:white;font-size:12px;font-weight:700;cursor:pointer;">✓ ${t('acceptInvite')}</button>
@@ -5994,7 +5978,7 @@ ${pending.length > 0 ? `
 }
 // ============ CRUD FUNCTIONS ============
 async function addExperiment() {
-    openRichEditModal('הוספת ניסוי 🧪', buildExperimentFields(null), async (data) => {
+    openRichEditModal('הוספת ניסוי', buildExperimentFields(null), async (data) => {
         const created = { ...data, status: data.status || 'planning', createdAt: new Date().toISOString() };
         experiments.push(created);
         await saveToCloud();
@@ -6025,7 +6009,7 @@ function buildExperimentFields(item) {
 }
 
 async function addInventory() {
-    openRichEditModal('הקמת חומר חדש 📦', buildInventoryFields(null), async (data) => {
+    openRichEditModal('הקמת חומר חדש', buildInventoryFields(null), async (data) => {
         const form = readInventoryFormData(data);
         const created = {
             ...form,
@@ -6072,7 +6056,7 @@ function viewMsdsFile(index) {
     }
 
     // Open in new window using blob
-    const content = '<html><head><title>MSDS - ' + item.name + '</title><style>body{font-family:Arial,sans-serif;padding:20px;}</style></head><body><h1>📄 MSDS - ' + item.name + '</h1><p><a href="' + item.msdsFile + '" download="' + (item.msdsName || 'MSDS.pdf') + '">📥 הורד קובץ</a></p></body></html>';
+    const content = '<html><head><title>MSDS - ' + item.name + '</title><style>body{font-family:Arial,sans-serif;padding:20px;}</style></head><body><h1>MSDS - ' + item.name + '</h1><p><a href="' + item.msdsFile + '" download="' + (item.msdsName || 'MSDS.pdf') + '">הורד קובץ</a></p></body></html>';
 
     const blob = new Blob([content], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
@@ -6168,7 +6152,7 @@ async function addShoppingItem(status) {
 async function editShoppingItem(index) {
     const item = shoppingListItems[index];
     if (!item) return;
-    openRichEditModal('עריכת פריט ברשימת הקניות 🛒', [
+    openRichEditModal('עריכת פריט ברשימת הקניות', [
         { key: 'name', label: 'שם הפריט', type: 'text', value: item.name || item },
         { key: 'quantity', label: 'כמות', type: 'number', value: item.quantity || 1 },
         { key: 'estimatedPrice', label: 'מחיר משוער ליחידה (₪)', type: 'number', value: item.estimatedPrice || 0 },
@@ -6217,7 +6201,7 @@ async function addPriceQuote() {
         { key: 'validUntil', label: 'בתוקף עד', type: 'date', value: '' },
         { key: 'notes', label: 'הערות להצעה', type: 'textarea', value: '' }
     ];
-    openRichEditModal('הצעת מחיר חדשה 💵', fields, async data => {
+    openRichEditModal('הצעת מחיר חדשה', fields, async data => {
         if (!data.client || !data.itemName) { alert('נא למלא שם לקוח ושם פריט / שירות'); return; }
         priceQuotes.push({ ...quote, ...data, quantity: Math.max(1, parseInt(data.quantity, 10) || 1), amount: parseFloat(data.amount) || 0 });
         await saveToCloud();
@@ -6920,7 +6904,7 @@ async function enterLabAs(lab, session) {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('dashboardScreen').classList.add('active');
     document.getElementById('userName').textContent = session.name;
-    document.getElementById('userRole').textContent = session.role === 'lab_manager' ? '👑 מנהל מעבדה' : session.role;
+    document.getElementById('userRole').textContent = session.role === 'lab_manager' ? 'מנהל מעבדה' : session.role;
     document.getElementById('syncIndicator').classList.remove('hidden');
 
     await loadLabUsers();

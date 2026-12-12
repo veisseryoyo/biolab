@@ -263,3 +263,16 @@ test('mobile navigation, RTL/LTR and light mode keep the new controls reachable'
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     await still(page, 'office-mobile');
 });
+
+test('mobile export has plain labels and keeps its download icon', async t => {
+    const page = await start(t, { role: 'accountant', mobile: true });
+    await page.locator('.nav-toggle').click();
+    await nav(page, 'export').click();
+    const orderExport = page.getByRole('button', { name: 'ייצוא הזמנות', exact: true });
+    assert.ok(await orderExport.isVisible());
+    const officeExport = page.locator('[data-office-csv="orders"]');
+    assert.equal(await officeExport.locator('svg use').getAttribute('href'), '#i-download');
+    assert.doesNotMatch(await page.locator('#contentArea').innerText(), /\p{Extended_Pictographic}/u);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await still(page, 'export-mobile');
+});

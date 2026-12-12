@@ -3484,3 +3484,12 @@ body.light-mode .content-area [style*="color:#fbbf24"] { color: var(--warning) !
 .office-csv-actions .chip-btn, [data-office-add] { min-height: 44px; }
 .local-admin-notes { margin-block-start: 14px; padding-inline-start: 24px; overflow-wrap: anywhere; }
 .local-admin-notes li + li { margin-block-start: 6px; }
+
+.shopping-status {
+    display: inline-flex;
+    align-items: center;
+    margin-inline: 0.4em;
+    color: var(--text-2);
+    font-size: 0.75em;
+    font-weight: 500;
+}

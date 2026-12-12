@@ -67,7 +67,7 @@
     <!-- Debug Panel -->
     <div id="debugPanel" class="debug-panel">
         <h4>
-            <span data-i18n="debugConsole">🐛 DEBUG CONSOLE</span>
+            <span data-i18n="debugConsole">DEBUG CONSOLE</span>
             <button class="debug-close" onclick="toggleDebug()" aria-label="סגור">✕</button>
         </h4>
         <div id="debugContent"></div>
@@ -142,7 +142,7 @@
     <div id="godModePanel" class="god-mode-panel">
         <div class="god-panel-content">
             <div class="god-panel-header">
-                <h3 style="margin: 0;" data-i18n="godModeControlRoom">🛠️ God Mode Control Room</h3>
+                <h3 style="margin: 0;" data-i18n="godModeControlRoom">God Mode Control Room</h3>
                 <button class="btn-delete" onclick="closeGodModePanel()" aria-label="סגור">✕</button>
             </div>
             <div id="godPanelBody" class="god-panel-body"></div>
@@ -154,7 +154,7 @@
         <div class="admin-login-box auth-card">
             <div class="auth-logo is-gold"><svg><use href="#i-shield-check"/></svg></div>
             <h1 class="auth-h1">BIOLAB</h1>
-            <p class="auth-p"><span data-i18n="adminPanel">👑 ADMIN PANEL</span> · <span data-i18n="adminSubtitle">גישה ישירה לפאנל ניהול</span></p>
+            <p class="auth-p"><span data-i18n="adminPanel">ADMIN PANEL</span> · <span data-i18n="adminSubtitle">גישה ישירה לפאנל ניהול</span></p>
             <div class="form-group">
                 <label for="adminUsernameInput" data-i18n="username">שם משתמש</label>
                 <input type="text" id="adminUsernameInput" data-i18n-placeholder="enterUsername" placeholder="admin"
@@ -168,7 +168,7 @@
                     <button type="button" class="input-action" onclick="togglePasswordVisibility('adminPasswordInput', this)" aria-label="הצג סיסמה"><svg><use href="#i-eye"/></svg></button>
                 </div>
             </div>
-            <button class="btn-admin" onclick="adminLogin()" data-i18n="adminLogin">כניסה לפאנל ניהול 🔐</button>
+            <button class="btn-admin" onclick="adminLogin()" data-i18n="adminLogin">כניסה לפאנל ניהול</button>
             <button class="btn-secondary-link" onclick="showLabCodeLogin()" data-i18n="backToLab">חזרה למעבדה</button>
             <div id="adminLoginError"></div>
         </div>
@@ -184,9 +184,9 @@
             <!-- Tab switcher -->
             <div class="login-tabs" role="tablist">
                 <button id="tabUserBtn" class="login-tab is-active" role="tab" onclick="switchLoginTab('user')"
-                    data-i18n="userLogin">👤 כניסת משתמש</button>
+                    data-i18n="userLogin">כניסת משתמש</button>
                 <button id="tabManagerBtn" class="login-tab" role="tab" onclick="switchLoginTab('manager')"
-                    data-i18n="labManagerLogin">👑 מנהל מעבדה</button>
+                    data-i18n="labManagerLogin">מנהל מעבדה</button>
             </div>
 
             <!-- User login -->
@@ -270,7 +270,7 @@
                         <button type="button" class="input-action" onclick="togglePasswordVisibility('labManagerPassword', this)" aria-label="הצג סיסמה"><svg><use href="#i-eye"/></svg></button>
                     </div>
                 </div>
-                <button class="btn-primary" onclick="labManagerLogin()" data-i18n="labManagerLoginBtn">👑 כניסה כמנהל מעבדה</button>
+                <button class="btn-primary" onclick="labManagerLogin()" data-i18n="labManagerLoginBtn">כניסה כמנהל מעבדה</button>
                 <div id="labManagerError"></div>
                 <p class="auth-links" data-i18n="labManagerHint">הסיסמה נקבעת על ידי מנהל המערכת הראשי</p>
             </div>
