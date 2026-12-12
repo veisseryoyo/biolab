@@ -2398,6 +2398,7 @@ function logout() {
     if (firebaseAuth) authService.signOut().catch(() => { });
     superAdminUid = null;
     labModules = {};
+    localAdminNotes.length = 0;
     currentUser = null;
     isAdminMode = false;
     document.getElementById('loginScreen').style.display = 'flex';
@@ -3179,12 +3180,25 @@ function viewApiKeys() {
     alert(`🔑 API Keys Status\n\nFirebase: ${keys.firebase}\nCalendar: ${keys.googleCalendar}\n\nFull keys are hidden for security.`);
 }
 
-function sendSystemNotification() {
-    const message = prompt('הודעה לכל המשתמשים:');
+const localAdminNotes = [];
+
+function recordNotificationLocally() {
+    if (currentUser?.role !== 'admin' || labCode !== 'ADMIN') return;
+    const message = prompt(adminSupplyText('הערה לסשן הנוכחי בלבד (לא תישלח לצוות):', 'Note for this session only (not sent to the team):'))?.trim();
     if (!message) return;
 
-    logActivity('notification', 'System notification sent: ' + message);
-    alert('✅ הודעה נשלחה לכל המשתמשים!');
+    localAdminNotes.unshift(message);
+    if (localAdminNotes.length > 20) localAdminNotes.pop();
+    alert(adminSupplyText('ההערה נרשמה בסשן הנוכחי. דבר לא נשלח לצוות.', 'Note recorded for this session. Nothing was sent to the team.'));
+    const notes = document.getElementById('localAdminNotes');
+    if (notes) {
+        notes.hidden = false;
+        notes.replaceChildren(...localAdminNotes.map(text => {
+            const li = document.createElement('li');
+            li.textContent = text;
+            return li;
+        }));
+    }
 }
 
 // ============ ADMIN PANEL (NEW) ============
@@ -3299,8 +3313,9 @@ async function renderAdminPanel() {
                     <button class="btn-add" onclick="backupDatabase()">💾 צור גיבוי</button>
                     <button class="btn-refresh" onclick="testFirebaseConnection()">🧪 בדוק Firebase</button>
                     <button class="btn-refresh" onclick="loadFromCloud();renderContent();">🔄 רענן נתונים</button>
-                    <button class="btn-refresh" onclick="sendSystemNotification&&sendSystemNotification()">📢 שלח הודעה</button>
-                </div>`)}
+                    <button class="btn-refresh" onclick="recordNotificationLocally()">${uiIcon('pencil')} ${adminSupplyText('רישום הערה מקומית', 'Record a local note')}</button>
+                </div>
+                <ul id="localAdminNotes" class="local-admin-notes" aria-label="${adminSupplyText('הערות בסשן הנוכחי', 'Notes in this session')}"${localAdminNotes.length ? '' : ' hidden'}>${localAdminNotes.map(note => `<li>${sanitizeHTML(note)}</li>`).join('')}</ul>`)}
         `;
     }
 
@@ -3831,6 +3846,103 @@ function renderInventoryDetails(item) {
 }
 
 // ---- חיפוש מהיר (US-1.3) ----
+const ADMIN_SUPPLIES = {
+    'shelf-labels': ['תוויות למדפים', 'Shelf labels'],
+    'printer-paper': ['נייר למדפסת', 'Printer paper'],
+    'file-folders': ['תיקיות מסמכים', 'File folders'],
+    'office-pens': ['עטים משרדיים', 'Office pens']
+};
+
+function adminSupplyText(he, en) {
+    return currentLanguage === 'he' ? he : en;
+}
+
+function adminSupplyLabel(kind) {
+    if (!Object.hasOwn(ADMIN_SUPPLIES, kind)) return '';
+    return adminSupplyText(...ADMIN_SUPPLIES[kind]);
+}
+
+function adminSupplyField(kind) {
+    return {
+        key: 'adminSupply', type: 'select', value: adminSupplyLabel(kind) ? kind : '',
+        label: adminSupplyText('סוג ציוד משרדי (לרשימת קניות או ייצוא CSV)', 'Office supply type (for the shopping list or CSV export)'),
+        options: [
+            { value: '', label: adminSupplyText('לא מסווג כציוד משרדי', 'Not classified as an office supply') },
+            ...Object.keys(ADMIN_SUPPLIES).map(value => ({ value, label: adminSupplyLabel(value) }))
+        ]
+    };
+}
+
+function canUseOfficeModule(tab) {
+    return !!currentUser && isModuleEnabled(tab) &&
+        (currentUser.permissions || permissions[currentUser.role] || []).includes(tab);
+}
+
+function isLowOfficeSupply(item) {
+    const threshold = Number(item?.minQuantity);
+    const qty = item?.quantity == null || item.quantity === '' ? NaN : Number(item.quantity);
+    // Keep the shortcut separate from general lab inventory. Require a fixed
+    // office supply type, a countable unit and a positive threshold.
+    return !!adminSupplyLabel(item?.adminSupply) && item.category === 'general' &&
+        (!item.hazardClass || item.hazardClass === 'none') && !item.expiryDate && !item.msdsFile && !item.msdsPath &&
+        ['יחידות', 'אריזות', 'units', 'packs'].includes(item.unit) &&
+        Number.isFinite(threshold) && threshold > 0 && Number.isFinite(qty) && qty >= 0 && qty < threshold;
+}
+
+function officeSupplyAlreadyListed(kind) {
+    return shoppingListItems.some(item => item.status === 'shopping' &&
+        (item.adminSupply === kind || ADMIN_SUPPLIES[kind].some(label =>
+            label.toLowerCase() === String(item.name || '').trim().toLowerCase())));
+}
+
+async function addLowOfficeSupply(index) {
+    const item = inventory[index];
+    if (!canUseOfficeModule('inventory') || !canUseOfficeModule('shopping-list') ||
+        !isLowOfficeSupply(item) || officeSupplyAlreadyListed(item.adminSupply)) return;
+
+    const row = { name: adminSupplyLabel(item.adminSupply), adminSupply: item.adminSupply,
+        quantity: 1, status: 'shopping', createdAt: new Date().toISOString() };
+    const connected = !!(firebaseReady && database && labCode);
+    shoppingListItems.push(row);
+    // Save only the checklist, not inventory, orders, or other lab records.
+    if (connected) {
+        try {
+            await database.ref('labs/' + labCode + '/shoppingListItems').set(shoppingListItems);
+        } catch (error) {
+            const rowIndex = shoppingListItems.indexOf(row);
+            if (rowIndex >= 0) shoppingListItems.splice(rowIndex, 1);
+            renderContent();
+            showLiveToast(adminSupplyText('לא נוסף לרשימת הקניות', 'Not added to the shopping list'),
+                adminSupplyText('השמירה נכשלה. אפשר לנסות שוב.', 'Saving failed. You can try again.'));
+            return;
+        }
+    }
+    renderContent();
+    const marker = document.querySelector(`[data-office-listed="${index}"]`);
+    marker?.focus();
+    showLiveToast(adminSupplyText('נוסף לרשימת הקניות', 'Added to the shopping list'),
+        connected ? adminSupplyLabel(item.adminSupply) : adminSupplyText('בסשן הנוכחי בלבד, ללא חיבור לענן', 'Current session only, without a cloud connection'));
+}
+
+function openLowOfficeInventory() {
+    if (!canUseOfficeModule('inventory')) return;
+    activeFilters.inventory = 'low-office';
+    inventorySearchQuery = '';
+    changeTab('inventory');
+    document.querySelector('.filter-chip[aria-pressed="true"]')?.focus();
+}
+
+function renderLowOfficeBanner() {
+    if (!canUseOfficeModule('inventory')) return '';
+    const count = inventory.filter(isLowOfficeSupply).length;
+    if (!count) return '';
+    return `<button type="button" class="alert-banner" data-office-stock-alert onclick="openLowOfficeInventory()">
+        ${uiIcon('package')}
+        <span><strong>${adminSupplyText('מלאי ציוד משרדי נמוך:', 'Low office supply stock:')}</strong> <bdi>${count}</bdi></span>
+        <span class="alert-cta">${adminSupplyText('לבדיקת המלאי', 'Review stock')}</span>
+    </button>`;
+}
+
 let inventorySearchQuery = '';
 let _inventorySearchTimer = null;
 
@@ -3914,6 +4026,7 @@ function buildInventoryFields(item) {
                 { value: 'equipment', label: t('equipment') }
             ]
         },
+        adminSupplyField(it.adminSupply),
         { key: 'expiryDate', label: 'תאריך תפוגה', type: 'date', value: it.expiryDate || '' },
         { key: 'storageCondition', label: 'תנאי אחסון', type: 'text', value: formatStorage(it.storageCondition), suggestions: STORAGE_SUGGESTIONS, placeholder: "בחר מההצעות או הקלד כל תנאי (למשל: חשוך, 8°C, יבש)", hint: 'ניתן לבחור אחת מההצעות או להקליד ערך חופשי.' },
         { key: 'location', label: 'מיקום מעבדתי (ארון / מדף / מקפיא)', type: 'text', value: it.location || '' },
@@ -3947,6 +4060,7 @@ function readInventoryFormData(data) {
         unit: data.unit,
         minQuantity: parseFloat(data.minQuantity) || 0,
         category: data.category,
+        adminSupply: adminSupplyLabel(data.adminSupply) ? data.adminSupply : '',
         expiryDate: data.expiryDate || '',
         storageCondition: (data.storageCondition || '').trim(),
         location: (data.location || '').trim(),
@@ -4278,7 +4392,7 @@ function getFilteredData(category) {
 
     switch (category) {
         case 'experiments': return data.filter(item => item.status === filter);
-        case 'inventory': return data.filter(item => item.category === filter || (filter === 'low' && item.quantity < 10) || (filter === 'expiring' && ['expired', 'soon'].includes(getExpiryStatus(item))));
+        case 'inventory': return filter === 'low-office' ? data.filter(isLowOfficeSupply) : data.filter(item => item.category === filter || (filter === 'low' && (adminSupplyLabel(item.adminSupply) ? isLowOfficeSupply(item) : item.quantity < 10)) || (filter === 'expiring' && ['expired', 'soon'].includes(getExpiryStatus(item))));
         case 'orders': return data.filter(item => item.status === filter);
         case 'equipment': return data.filter(item => item.status === filter);
         case 'schedules': return data.filter(item => item.status === filter || item.priority === filter);
@@ -4301,6 +4415,7 @@ function renderFilters(category) {
         inventory: [
             { value: 'all', label: t('all') },
             { value: 'low', label: t('lowStock') },
+            { value: 'low-office', label: adminSupplyText('ציוד משרדי במלאי נמוך', 'Low office supplies') },
             { value: 'expiring', label: '⏳ תוקף' },
             { value: 'consumables', label: t('consumables') },
             { value: 'equipment', label: t('equipment') }
@@ -4470,7 +4585,8 @@ function renderTabContent(category) {
             const isIncome = item.type === 'income';
             badgeContent = `<span class="pill ${isIncome ? 'is-success' : 'is-danger'}">${isIncome ? '↑ הכנסה' : '↓ הוצאה'} ${(parseFloat(item.amount) || 0).toLocaleString('he-IL')}₪</span>`;
         } else if (category === 'inventory') {
-            const low = (parseFloat(item.quantity) || 0) < (parseFloat(item.minQuantity) || 10);
+            const low = adminSupplyLabel(item.adminSupply) ? isLowOfficeSupply(item)
+                : (parseFloat(item.quantity) || 0) < (parseFloat(item.minQuantity) || 10);
             badgeContent = `<span class="inventory-quantity${low ? ' is-low' : ''}">כמות: <bdi>${sanitizeHTML(String(item.quantity || 0))}</bdi></span>`;
         } else if (item.status) {
             badgeContent = `<span class="pill">${sanitizeHTML(String(item.status))}</span>`;
@@ -4478,6 +4594,13 @@ function renderTabContent(category) {
             const isHigh = item.severity === 'high' || item.severity === 'critical';
             badgeContent = `<span class="pill ${isHigh ? 'is-danger' : 'is-warning'}">${sanitizeHTML(String(item.severity))}</span>`;
         }
+
+        const officeAction = category === 'inventory' && canUseOfficeModule('inventory') &&
+            canUseOfficeModule('shopping-list') && isLowOfficeSupply(item)
+            ? (officeSupplyAlreadyListed(item.adminSupply)
+                ? `<span class="pill is-success" data-office-listed="${index}" tabindex="-1">${uiIcon('check')} ${adminSupplyText('ברשימת הקניות', 'On shopping list')}</span>`
+                : `<button type="button" class="chip-btn is-success" data-office-add onclick="addLowOfficeSupply(${index})">${uiIcon('cart')} ${adminSupplyText('הוסף לרשימת הקניות', 'Add to shopping list')}</button>`)
+            : '';
 
         return `
             <article class="item-card" style="--accent:${color};--i:${Math.min(filteredIndex, 12)};">
@@ -4503,6 +4626,7 @@ function renderTabContent(category) {
                     ${category === 'finances' && item.invoiceName ? `<div class="item-file">${uiIcon('receipt')} ${sanitizeHTML(item.invoiceName)}</div>` : ''}
                 </div>
                 <div class="item-actions">
+                    ${officeAction}
                     <button class="chip-btn is-info" onclick="edit${cap}('${category}', ${index})">${uiIcon('pencil')} ${translations[currentLanguage]?.edit || 'ערוך'}</button>
                     ${category === 'inventory' ? `
                         <button class="chip-btn ${item.msdsFile ? 'is-success' : 'is-violet'}" onclick="uploadMsdsFile(${index})">${uiIcon('file')} MSDS</button>
@@ -4568,6 +4692,7 @@ async function editOrder(category, index) {
     const fields = [
         { key: 'supplier', label: t('supplier'), type: 'text', value: item.supplier || '' },
         { key: 'price', label: t('price') || 'מחיר (₪)', type: 'number', value: item.price || 0 },
+        adminSupplyField(item.adminSupply),
         {
             key: 'status', label: t('status'), type: 'select', value: item.status || 'pending', options: [
                 { value: 'pending', label: t('pending') },
@@ -4674,6 +4799,7 @@ async function editFinances(category, index) {
         { key: 'name', label: 'שם פריט', type: 'text', value: item.name || 'פריט פיננסי' },
         { key: 'itemName', label: 'שם הפריט / השירות', type: 'text', value: item.itemName || '' },
         { key: 'amount', label: 'סכום (₪)', type: 'number', value: item.amount },
+        adminSupplyField(item.adminSupply),
         {
             key: 'type', label: 'סוג', type: 'select', value: item.type, options: [
                 { value: 'income', label: 'הכנסה' },
@@ -5192,6 +5318,7 @@ function renderContent() {
                 ${kpi('orders', t('orders'), orders.length, 'הזמנות פתוחות: ' + openOrders)}
             </div>
             ${expiringCount ? renderInventoryExpiryBanner() : ''}
+            ${renderLowOfficeBanner()}
             <div class="grid grid-2">
                 ${isModuleEnabled('finances') ? `
                 <div class="card" style="--i:5;">
@@ -5379,6 +5506,7 @@ function renderContent() {
             case 'export':
                 content = `
                     <h2 style="margin-bottom: 20px;">${t('exportData')}</h2>
+                    ${renderOfficeCsvPanel()}
                     <div class="grid grid-3">
                         <button class="btn-add" onclick="exportData('experiments')">🧪 ${t('exportExperiments')}</button>
                         <button class="btn-add" onclick="exportData('inventory')">📦 ${t('exportInventory')}</button>
@@ -6142,6 +6270,56 @@ async function addUser() {
 
 async function deleteUser(username) {
     alert('מחיקת משתמשים מתבצעת ברמת מעבדה דרך מסך "משתמשי המעבדה".');
+}
+
+function renderOfficeCsvPanel() {
+    if (!canUseOfficeModule('export') || (!isModuleEnabled('finances') && !isModuleEnabled('orders'))) return '';
+    return `<section class="card office-csv" aria-labelledby="officeCsvTitle">
+        <h3 id="officeCsvTitle">${adminSupplyText('ייצוא ציוד משרדי לאקסל (CSV)', 'Office supplies export for Excel (CSV)')}</h3>
+        <p>${adminSupplyText('רק רשומות שסווגו כציוד משרדי בטופס העריכה. ללא פרטי ספק, הערות או קבצים מצורפים.', 'Includes only records classified as office supplies in the edit form. Supplier details, notes and attachments are omitted.')}</p>
+        <div class="office-csv-actions">
+            ${isModuleEnabled('finances') ? `<button class="chip-btn is-info" data-office-csv="expenses" onclick="exportOfficeCsv('expenses')">${uiIcon('download')} ${adminSupplyText('הוצאות משרדיות', 'Office expenses')}</button>` : ''}
+            ${isModuleEnabled('orders') ? `<button class="chip-btn is-info" data-office-csv="orders" onclick="exportOfficeCsv('orders')">${uiIcon('download')} ${adminSupplyText('הזמנות ציוד משרדי', 'Office supply orders')}</button>` : ''}
+        </div>
+    </section>`;
+}
+
+function csvMoney(value) {
+    const n = Number(value);
+    return value == null || value === '' || !Number.isFinite(n) ? '' : n;
+}
+
+function csvCell(value) {
+    if (typeof value === 'number') return String(value);
+    let text = String(value ?? '');
+    if (/^[\s\u0000-\u001f]*[=+@-]|^[\t\r\n]/u.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
+}
+
+function exportOfficeCsv(type) {
+    if (!canUseOfficeModule('export')) return;
+    const expense = type === 'expenses';
+    if (!(expense || type === 'orders') || !isModuleEnabled(expense ? 'finances' : 'orders')) return;
+
+    const rows = (expense ? finances : orders)
+        .filter(item => adminSupplyLabel(item.adminSupply) && (!expense || item.type === 'expense'))
+        .map(item => [
+            /^\d{4}-\d{2}-\d{2}$/.test(item.date || '') ? item.date : '',
+            adminSupplyLabel(item.adminSupply),
+            csvMoney(expense ? item.amount : item.price),
+            expense ? (item.approved ? adminSupplyText('כן', 'Yes') : adminSupplyText('לא', 'No'))
+                : (['pending', 'approved', 'delivered'].includes(item.status) ? t(item.status) : '')
+        ]);
+    const header = [adminSupplyText('תאריך', 'Date'), adminSupplyText('ציוד משרדי', 'Office supply'),
+        adminSupplyText('סכום (₪)', 'Amount (ILS)'),
+        expense ? adminSupplyText('מאושר', 'Approved') : adminSupplyText('סטטוס', 'Status')];
+    const csv = '\uFEFF' + [header, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `biolab-office-${type}-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function exportData(type) {

@@ -3475,3 +3475,12 @@ body.light-mode .content-area [style*="color:#fbbf24"] { color: var(--warning) !
     opacity: .5;
     cursor: not-allowed;
 }
+
+/* Office-supply CSV actions inherit the app's light/dark theme and wrap on mobile. */
+.office-csv { margin-bottom: 20px; }
+.office-csv h3 { margin-bottom: 6px; }
+.office-csv p { color: var(--text-2); margin-bottom: 14px; }
+.office-csv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.office-csv-actions .chip-btn, [data-office-add] { min-height: 44px; }
+.local-admin-notes { margin-block-start: 14px; padding-inline-start: 24px; overflow-wrap: anywhere; }
+.local-admin-notes li + li { margin-block-start: 6px; }
