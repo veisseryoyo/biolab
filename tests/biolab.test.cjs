@@ -205,6 +205,91 @@ async function download(page, selector) {
     return [result.suggestedFilename(), await readFile(await result.path())];
 }
 
+test('invoice scanner opens visibly, saves a fictional expense and views it', async t => {
+    const page = await start(t);
+    await nav(page, 'finances').click();
+    await page.locator('button[onclick="openInvoiceScanner()"]').click();
+    const modal = page.locator('#invoiceModal');
+    assert.match(await modal.locator('#invoiceSessionNote').innerText(), /רק עד רענון/);
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('invoiceModal')).opacity === '1');
+    assert.equal(await modal.getAttribute('class'), 'rich-modal active');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'invoiceChooseFile');
+    assert.ok(await modal.locator('.btn-primary').evaluate(el => {
+        const r = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return hit === el || el.contains(hit);
+    }));
+    await still(page, 'invoice-open');
+    const png = await page.evaluate(() => {
+        const c = document.createElement('canvas');
+        c.width = 64; c.height = 64;
+        const g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, 64, 64);
+        g.fillStyle = '#000'; g.font = '12px sans-serif'; g.fillText('DEMO', 8, 32);
+        return c.toDataURL('image/png').split(',')[1];
+    });
+    await page.setInputFiles('#invoiceFileInput', { name: 'fictional-office-receipt.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('invoicePreview')).display === 'block');
+    await page.fill('#invoiceName', 'ספק משרד בדיוני');
+    await page.fill('#invoiceItemName', 'נייר למדפסת');
+    await page.fill('#invoiceAmount', '89.9');
+    await still(page, 'invoice-filled');
+    await modal.locator('.btn-primary').click();
+    await page.waitForFunction(() => !document.getElementById('invoiceModal').classList.contains('active'));
+    assert.equal(await page.evaluate(() => finances.length), 4);
+    assert.equal(await page.evaluate(() => finances[3].name), 'ספק משרד בדיוני');
+    assert.ok(await page.evaluate(() => finances[3].invoiceData.startsWith('data:image/jpeg')));
+    const card = page.locator('.item-card').filter({ hasText: 'ספק משרד בדיוני' });
+    const [popup] = await Promise.all([page.context().waitForEvent('page'), card.locator('button[onclick^="viewInvoice"]').click()]);
+    await popup.waitForLoadState();
+    await popup.waitForFunction(() => document.querySelector('img')?.naturalWidth > 0);
+    await popup.close();
+    await page.locator('button[onclick="openInvoiceScanner()"]').click();
+    await page.waitForFunction(() => document.getElementById('invoiceModal').classList.contains('active'));
+    await page.keyboard.press('Escape');
+    assert.equal(await modal.evaluate(el => el.inert), true);
+    assert.ok(await page.locator('button[onclick="openInvoiceScanner()"]').evaluate(el => el === document.activeElement));
+});
+
+test('invoice form is reachable and stays inside the keyboard order at mobile width', async t => {
+    const page = await start(t, { mobile: true });
+    await page.locator('.theme-toggle').click();
+    await page.locator('.nav-toggle').click();
+    await nav(page, 'finances').click();
+    await page.locator('button[onclick="openInvoiceScanner()"]').click();
+    const modal = page.getByRole('dialog', { name: 'צירוף חשבונית' });
+    assert.ok(await modal.evaluate(el => el.scrollWidth <= el.clientWidth));
+    const cancel = modal.getByRole('button', { name: 'ביטול' });
+    await cancel.focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await modal.getByRole('button', { name: 'סגור', exact: true }).evaluate(el => el === document.activeElement));
+    await modal.getByRole('button', { name: /בחירת קובץ/ }).focus();
+    await still(page, 'invoice-mobile');
+    await cancel.click();
+    await page.waitForFunction(() => document.getElementById('invoiceModal').inert);
+    assert.equal(await page.evaluate(() => finances.length), 3);
+});
+
+test('saved PDF invoices open embedded instead of navigating to a blocked data URL', async t => {
+    const page = await start(t);
+    await page.evaluate(() => {
+        const pdf = '%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>';
+        finances.push({ name: 'Fictional PDF supplier', itemName: 'Binders', amount: 10, type: 'expense', approved: false, date: '2026-01-15', invoiceData: 'data:application/pdf;base64,' + btoa(pdf), invoiceName: 'fictional-pdf', invoiceMime: 'application/pdf' });
+        changeTab('finances');
+    });
+    const card = page.locator('.item-card').filter({ hasText: 'Fictional PDF supplier' });
+    const [popup] = await Promise.all([
+        page.context().waitForEvent('page'),
+        card.locator('button[onclick^="viewInvoice"]').click()
+    ]);
+    await popup.waitForLoadState();
+    assert.ok(await popup.evaluate(() => {
+        const frame = document.querySelector('iframe');
+        return frame && frame.src.startsWith('data:application/pdf');
+    }));
+    await popup.close();
+});
+
 test('accountant can download spreadsheet-readable, limited CSV files; JSON remains', async t => {
     const page = await start(t, { role: 'accountant' });
     await nav(page, 'export').click();

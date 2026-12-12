@@ -4546,7 +4546,7 @@ function renderTabContent(category) {
                 </div>
             </div>
             <div class="module-actions">
-                ${category === 'finances' ? `<button class="chip-btn is-success" style="min-height:40px;" onclick="openInvoiceScanner()">${uiIcon('camera')} סריקת חשבונית</button>` : ''}
+                ${category === 'finances' ? `<button class="chip-btn is-success" style="min-height:40px;" onclick="openInvoiceScanner()">${uiIcon('receipt')} צירוף חשבונית</button>` : ''}
                 <button class="btn-add" onclick="${addFn}">
                     ${uiIcon('plus')} ${translations[currentLanguage]?.add || 'הוסף'} ${cleanTitle}
                 </button>
@@ -6384,12 +6384,19 @@ function openInvoiceScanner() {
     document.getElementById('invoiceItemName').value = '';
     document.getElementById('invoiceAmount').value = '';
     document.getElementById('invoiceDate').value = new Date().toISOString().slice(0, 10);
-    document.getElementById('invoiceModal').style.display = 'flex';
+    const modal = document.getElementById('invoiceModal');
+    document.getElementById('invoiceSessionNote').hidden = Boolean(firebaseReady && database);
+    modal.inert = false;
+    modal.classList.add('active');
+    document.getElementById('invoiceChooseFile').focus();
 }
 
 function closeInvoiceScanner() {
-    document.getElementById('invoiceModal').style.display = 'none';
+    const modal = document.getElementById('invoiceModal');
+    modal.inert = true;
+    modal.classList.remove('active');
     pendingInvoice = null;
+    document.querySelector('[onclick="openInvoiceScanner()"]')?.focus();
 }
 
 async function handleInvoiceFile(input) {
@@ -6443,18 +6450,31 @@ async function saveScannedInvoice() {
         date: document.getElementById('invoiceDate').value || new Date().toISOString().slice(0, 10),
         invoiceData: pendingInvoice.data, invoiceName: pendingInvoice.name, invoiceMime: pendingInvoice.mime });
     await saveToCloud();
-    closeInvoiceScanner();
     renderContent();
+    closeInvoiceScanner();
     logActivity('invoice_scan', 'Added invoice: ' + name);
 }
 
 function viewInvoice(index) {
     const item = finances[index];
     if (!item || !item.invoiceData) return;
+    const isPdf = item.invoiceMime === 'application/pdf';
+    const expectedPrefix = isPdf ? 'data:application/pdf;base64,' : 'data:image/jpeg;base64,';
+    if (typeof item.invoiceData !== 'string' || !item.invoiceData.startsWith(expectedPrefix)) {
+        alert('לא ניתן לפתוח את קובץ החשבונית');
+        return;
+    }
     const tab = window.open('', '_blank');
     if (!tab) { alert('אפשר חלונות קופצים כדי לצפות בחשבונית'); return; }
-    if (item.invoiceMime === 'application/pdf') tab.location.href = item.invoiceData;
-    else tab.document.write(`<title>${sanitizeHTML(item.invoiceName || 'חשבונית')}</title><img src="${item.invoiceData}" style="max-width:100%;height:auto;display:block;margin:auto">`);
+    tab.opener = null;
+    const title = item.invoiceName || 'חשבונית';
+    tab.document.title = title;
+    const viewer = tab.document.createElement(isPdf ? 'iframe' : 'img');
+    if (isPdf) viewer.title = title;
+    else viewer.alt = title;
+    viewer.style.cssText = isPdf ? 'position:fixed;inset:0;width:100%;height:100%;border:0;' : 'max-width:100%;height:auto;display:block;margin:auto';
+    viewer.src = item.invoiceData;
+    tab.document.body.append(viewer);
 }
 
 // ─── Set Lab Manager Password Modal ───
@@ -7168,4 +7188,22 @@ function togglePasswordVisibility(inputId, btn) {
     }
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+document.addEventListener('keydown', e => {
+    const invoice = document.getElementById('invoiceModal');
+    if (!invoice.inert) {
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            closeInvoiceScanner();
+        } else if (e.key === 'Tab') {
+            const controls = invoice.querySelectorAll('button:not(:disabled), input:not([type="file"]):not(:disabled)');
+            const first = controls[0];
+            const last = controls[controls.length - 1];
+            if ((e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
+                e.preventDefault();
+                (e.shiftKey ? last : first).focus();
+            }
+        }
+        return;
+    }
+    if (e.key === 'Escape') closeNav();
+});
