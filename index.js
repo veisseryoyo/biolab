@@ -375,6 +375,11 @@ const translations = {
         shoppingListItems: "מוצרים לקנייה",
         equipmentUsage: "שימוש בציוד",
         exportData: "ייצוא נתונים",
+        exportDataFiles: "קובצי נתונים",
+        officeCsvScope: "הוצאות והזמנות של ציוד משרדי שסווג בטופס העריכה. הקבצים לא כוללים פרטי ספק, הערות או קבצים מצורפים",
+        officeCsvTitle: "ציוד משרדי לאקסל",
+        officeCsvExpenses: "הוצאות משרדיות",
+        officeCsvOrders: "הזמנות ציוד משרדי",
         enterUsername: "הכנס שם משתמש",
         enterPassword: "הכנס סיסמה",
         refreshData: "רענן נתונים",
@@ -615,6 +620,11 @@ const translations = {
         shoppingListItems: "Items to Buy",
         equipmentUsage: "Equipment Usage",
         exportData: "Export Data",
+        exportDataFiles: "Data files",
+        officeCsvScope: "Expenses and orders marked as office supplies in the edit form. Files exclude supplier details, notes and attachments",
+        officeCsvTitle: "Office supplies for Excel",
+        officeCsvExpenses: "Office expenses",
+        officeCsvOrders: "Office supply orders",
         enterUsername: "Enter username",
         enterPassword: "Enter password",
         refreshData: "Refresh data",
@@ -855,6 +865,11 @@ const translations = {
         shoppingListItems: "Товары для покупки",
         equipmentUsage: "Использование оборудования",
         exportData: "Экспорт данных",
+        exportDataFiles: "Файлы данных",
+        officeCsvScope: "Расходы и заказы, отмеченные в форме как офисные принадлежности. В файлах нет сведений о поставщиках, примечаний и вложений",
+        officeCsvTitle: "Офисные принадлежности для Excel",
+        officeCsvExpenses: "Расходы на офисные принадлежности",
+        officeCsvOrders: "Заказы офисных принадлежностей",
         enterUsername: "Введите имя пользователя",
         enterPassword: "Введите пароль",
         refreshData: "Обновить данные",
@@ -1077,6 +1092,11 @@ const translations = {
         shoppingListItems: "عناصر للشراء",
         equipmentUsage: "استخدام المعدات",
         exportData: "تصدير البيانات",
+        exportDataFiles: "ملفات البيانات",
+        officeCsvScope: "النفقات والطلبات المصنّفة كلوازم مكتبية في نموذج التعديل. لا تتضمن الملفات بيانات الموردين أو الملاحظات أو المرفقات",
+        officeCsvTitle: "اللوازم المكتبية لبرنامج Excel",
+        officeCsvExpenses: "نفقات اللوازم المكتبية",
+        officeCsvOrders: "طلبات اللوازم المكتبية",
         enterUsername: "أدخل اسم المستخدم",
         enterPassword: "أدخل كلمة المرور",
         refreshData: "تحديث البيانات",
@@ -5489,18 +5509,7 @@ function renderContent() {
                 break;
 
             case 'export':
-                content = `
-                    <h2 style="margin-bottom: 20px;">${t('exportData')}</h2>
-                    ${renderOfficeCsvPanel()}
-                    <div class="grid grid-3">
-                        <button class="btn-add" onclick="exportData('experiments')">${t('exportExperiments')}</button>
-                        <button class="btn-add" onclick="exportData('inventory')">${t('exportInventory')}</button>
-                        <button class="btn-add" onclick="exportData('equipment')">${t('exportEquipment')}</button>
-                        <button class="btn-add" onclick="exportData('orders')">${t('export')}${currentLanguage === 'he' ? ' ' : ': '}${t('orders')}</button>
-                        <button class="btn-add" onclick="exportData('finances')">${t('exportFinances')}</button>
-                        <button class="btn-add" onclick="exportDebugData()">${t('exportDebugData')}</button>
-                    </div>
-                `;
+                content = renderExportScreen();
                 break;
 
             case 'users':
@@ -6256,14 +6265,41 @@ async function deleteUser(username) {
     alert('מחיקת משתמשים מתבצעת ברמת מעבדה דרך מסך "משתמשי המעבדה".');
 }
 
+function renderExportScreen() {
+    const files = [
+        ['experiments', t('exportExperiments')],
+        ['inventory', t('exportInventory')],
+        ['equipment', t('exportEquipment')],
+        ['orders', `${t('export')}${currentLanguage === 'he' ? ' ' : ': '}${t('orders')}`],
+        ['finances', t('exportFinances')]
+    ];
+    return `<div class="export-screen">
+        <h2>${t('exportData')}</h2>
+        ${renderOfficeCsvPanel()}
+        <section class="export-panel" aria-labelledby="exportDataFilesTitle">
+            <div class="export-panel-header">
+                <h3 id="exportDataFilesTitle">${t('exportDataFiles')}</h3>
+                <bdi class="export-format" dir="ltr">.json</bdi>
+            </div>
+            <div class="export-actions">
+                ${files.map(([type, label]) => `<button type="button" class="export-action" onclick="exportData('${type}')"><span>${label}</span>${uiIcon('download')}</button>`).join('')}
+                <button type="button" class="export-action" onclick="exportDebugData()"><span>${t('exportDebugData')}</span>${uiIcon('download')}</button>
+            </div>
+        </section>
+    </div>`;
+}
+
 function renderOfficeCsvPanel() {
     if (!canUseOfficeModule('export') || (!isModuleEnabled('finances') && !isModuleEnabled('orders'))) return '';
-    return `<section class="card office-csv" aria-labelledby="officeCsvTitle">
-        <h3 id="officeCsvTitle">${adminSupplyText('ייצוא ציוד משרדי לאקסל (CSV)', 'Office supplies export for Excel (CSV)')}</h3>
-        <p>${adminSupplyText('רק רשומות שסווגו כציוד משרדי בטופס העריכה. ללא פרטי ספק, הערות או קבצים מצורפים.', 'Includes only records classified as office supplies in the edit form. Supplier details, notes and attachments are omitted.')}</p>
-        <div class="office-csv-actions">
-            ${isModuleEnabled('finances') ? `<button class="chip-btn is-info" data-office-csv="expenses" onclick="exportOfficeCsv('expenses')">${uiIcon('download')} ${adminSupplyText('הוצאות משרדיות', 'Office expenses')}</button>` : ''}
-            ${isModuleEnabled('orders') ? `<button class="chip-btn is-info" data-office-csv="orders" onclick="exportOfficeCsv('orders')">${uiIcon('download')} ${adminSupplyText('הזמנות ציוד משרדי', 'Office supply orders')}</button>` : ''}
+    return `<section class="export-panel export-panel-office" aria-labelledby="officeCsvTitle">
+        <div class="export-panel-header">
+            <h3 id="officeCsvTitle">${t('officeCsvTitle')}</h3>
+            <bdi class="export-format" dir="ltr">.csv</bdi>
+        </div>
+        <p class="export-scope">${t('officeCsvScope')}</p>
+        <div class="export-actions">
+            ${isModuleEnabled('finances') ? `<button type="button" class="export-action" data-office-csv="expenses" onclick="exportOfficeCsv('expenses')"><span>${t('officeCsvExpenses')}</span>${uiIcon('download')}</button>` : ''}
+            ${isModuleEnabled('orders') ? `<button type="button" class="export-action" data-office-csv="orders" onclick="exportOfficeCsv('orders')"><span>${t('officeCsvOrders')}</span>${uiIcon('download')}</button>` : ''}
         </div>
     </section>`;
 }

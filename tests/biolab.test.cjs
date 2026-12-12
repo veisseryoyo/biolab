@@ -217,9 +217,23 @@ test('accountant can download spreadsheet-readable, limited CSV files; JSON rema
     assert.equal(expense.toString('utf8'), '\uFEFF"תאריך","ציוד משרדי","סכום (₪)","מאושר"\r\n"2026-01-12","תוויות למדפים",42.5,"כן"\r\n');
     assert.match(order.toString('utf8'), /"נייר למדפסת",22,/);
     assert.doesNotMatch(order.toString('utf8'), /999|Unclassified|DO NOT EXPORT|Not part of CSV/);
-    assert.match((await download(page, 'button[onclick="exportData(\'finances\')"]'))[0], /\.json$/);
+    const filePanel = page.getByRole('region', { name: 'קובצי נתונים' });
+    assert.equal(await filePanel.getByRole('button').count(), 6);
+    assert.equal(await filePanel.locator('.export-format').textContent(), '.json');
+    for (const type of ['experiments', 'inventory', 'equipment', 'orders', 'finances']) {
+        const [name, bytes] = await download(page, `button[onclick="exportData('${type}')"]`);
+        assert.match(name, new RegExp(`^biolab-${type}-.*[.]json$`));
+        assert.ok(Array.isArray(JSON.parse(bytes.toString('utf8'))));
+    }
+    const [debugName, debugBytes] = await download(page, '.export-screen button[onclick="exportDebugData()"]');
+    assert.match(debugName, /^biolab-debug-.*[.]json$/);
+    assert.equal(JSON.parse(debugBytes.toString('utf8')).system.firebaseReady, false);
     await page.evaluate(() => { labModules.orders = false; renderContent(); });
     assert.equal(await page.locator('[data-office-csv="orders"]').count(), 0);
+    assert.equal(await page.locator('[data-office-csv="expenses"]').count(), 1);
+    await page.evaluate(() => { labModules.finances = false; renderContent(); });
+    assert.equal(await page.locator('.export-panel-office').count(), 0);
+    assert.equal(await filePanel.getByRole('button').count(), 6);
 });
 
 test('admin local note says nothing was sent and records only a local entry', async t => {
@@ -274,5 +288,31 @@ test('mobile export has plain labels and keeps its download icon', async t => {
     assert.equal(await officeExport.locator('svg use').getAttribute('href'), '#i-download');
     assert.doesNotMatch(await page.locator('#contentArea').innerText(), /\p{Extended_Pictographic}/u);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    const exports = page.locator('.export-screen button');
+    assert.equal(await exports.count(), 8);
+    assert.ok(await exports.evaluateAll(buttons => buttons.every(button => button.getBoundingClientRect().height >= 44)));
     await still(page, 'export-mobile');
+});
+
+test('export keyboard order and format labels work in light LTR and narrow RTL', async t => {
+    const page = await start(t, { role: 'accountant', mobile: true, language: 'en' });
+    await page.locator('.nav-toggle').click();
+    await nav(page, 'export').click();
+    await page.locator('.theme-toggle').click();
+    await page.setViewportSize({ width: 320, height: 780 });
+    const screen = page.locator('.export-screen');
+    const csvPanel = screen.getByRole('region', { name: 'Office supplies for Excel' });
+    assert.equal(await csvPanel.locator('.export-format').textContent(), '.csv');
+    assert.equal(await page.locator('html').getAttribute('dir'), 'ltr');
+    const expenses = csvPanel.getByRole('button', { name: 'Office expenses' });
+    await expenses.focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.locator('button:focus').getAttribute('data-office-csv'), 'orders');
+    assert.ok(await page.locator('button:focus').evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle === 'solid'));
+    assert.ok(await screen.evaluate(el => el.scrollWidth <= el.clientWidth));
+    await still(page, 'export-mobile-light');
+    await page.evaluate(() => changeLanguage('ar'));
+    assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+    assert.equal(await screen.getByRole('button', { name: 'طلبات اللوازم المكتبية' }).count(), 1);
+    assert.ok(await screen.evaluate(el => el.scrollWidth <= el.clientWidth));
 });

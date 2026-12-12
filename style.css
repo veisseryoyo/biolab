@@ -3476,12 +3476,92 @@ body.light-mode .content-area [style*="color:#fbbf24"] { color: var(--warning) !
     cursor: not-allowed;
 }
 
-/* Office-supply CSV actions inherit the app's light/dark theme and wrap on mobile. */
-.office-csv { margin-bottom: 20px; }
-.office-csv h3 { margin-bottom: 6px; }
-.office-csv p { color: var(--text-2); margin-bottom: 14px; }
-.office-csv-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.office-csv-actions .chip-btn, [data-office-add] { min-height: 44px; }
+/* Export screen: familiar BioLab surfaces, with the file type at the edge. */
+.export-screen {
+    display: grid;
+    gap: 16px;
+    max-inline-size: 880px;
+    text-align: start;
+}
+
+.export-screen h2 {
+    margin-block-end: 4px;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.export-panel {
+    min-inline-size: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+}
+
+.export-panel-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-end: 12px;
+}
+
+.export-panel-header h3 {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.export-format {
+    flex: none;
+    color: var(--text-3);
+    font: 400 13px/1.4 var(--mono);
+}
+
+.export-panel-office .export-format { color: var(--primary); }
+
+.export-scope {
+    max-inline-size: 62ch;
+    margin-block: 0 16px;
+    color: var(--text-2);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.export-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 224px), 1fr));
+    gap: 8px;
+}
+
+.export-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-block-size: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: start;
+    cursor: pointer;
+}
+
+.export-action:hover { background: var(--surface-2); }
+.export-action .ico { flex: none; color: var(--text-2); }
+.export-panel-office .export-action { background: var(--surface-2); }
+.export-panel-office .export-action:hover { background: var(--surface-3); }
+
+@media (max-width: 600px) {
+    .export-panel { padding: 16px; }
+}
+
+[data-office-add] { min-height: 44px; }
 .local-admin-notes { margin-block-start: 14px; padding-inline-start: 24px; overflow-wrap: anywhere; }
 .local-admin-notes li + li { margin-block-start: 6px; }
 
