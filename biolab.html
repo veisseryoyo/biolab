@@ -395,19 +395,21 @@
     <div id="invoiceModal" class="rich-modal" inert onclick="if(event.target===this)closeInvoiceScanner()">
         <div class="rich-modal-content" style="max-width:620px;width:92%;" role="dialog" aria-modal="true" aria-labelledby="invoiceTitle">
             <button class="rich-modal-close" onclick="closeInvoiceScanner()" aria-label="סגור">✕</button>
-            <h3 id="invoiceTitle" style="margin-bottom:6px;">צירוף חשבונית</h3>
-            <p style="color:var(--text-3);font-size:13px;margin-bottom:16px;">צרפו קובץ לחשבונית והזינו את פרטי ההוצאה.</p>
+            <h3 id="invoiceTitle" style="margin-bottom:4px;">צירוף חשבונית</h3>
+            <p style="color:var(--text-2);font-size:13px;margin-bottom:16px;">צרפו קובץ לחשבונית והזינו את פרטי ההוצאה</p>
             <button type="button" id="invoiceChooseFile" class="drag-drop-zone" onclick="document.getElementById('invoiceFileInput').click()" style="display:block;width:100%;margin:0 0 16px;">
-                <span class="icon" aria-hidden="true" style="color:var(--primary);"><svg class="ico" style="width:28px;height:28px;"><use href="#i-receipt"/></svg></span>
+                <span class="icon" aria-hidden="true" style="color:var(--text-2);"><svg class="ico" style="width:28px;height:28px;"><use href="#i-receipt"/></svg></span>
                 <strong style="color:var(--text);">בחירת קובץ</strong><br><span style="color:var(--text-2);">תמונה או PDF (עד 4MB ל־PDF)</span>
             </button>
             <input id="invoiceFileInput" type="file" accept="image/*,application/pdf" onchange="handleInvoiceFile(this)" style="display:none;">
-            <img id="invoicePreview" alt="תצוגה מקדימה של החשבונית" style="display:none;max-width:100%;max-height:300px;object-fit:contain;margin:0 auto 16px;border-radius:12px;border:1px solid var(--border);">
+            <img id="invoicePreview" alt="תצוגה מקדימה של החשבונית" style="display:none;">
             <div class="rich-modal-fields">
                 <div class="rich-modal-field"><label for="invoiceName">שם ספק</label><input id="invoiceName" type="text" placeholder="שם העסק / הספק"></div>
                 <div class="rich-modal-field"><label for="invoiceItemName">שם הפריט</label><input id="invoiceItemName" type="text" placeholder="מה נרכש"></div>
-                <div class="rich-modal-field"><label for="invoiceAmount">סכום (₪)</label><input id="invoiceAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
-                <div class="rich-modal-field"><label for="invoiceDate">תאריך חשבונית</label><input id="invoiceDate" type="date"></div>
+                <div class="rich-modal-row">
+                    <div class="rich-modal-field"><label for="invoiceAmount">סכום (₪)</label><input id="invoiceAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+                    <div class="rich-modal-field"><label for="invoiceDate">תאריך חשבונית</label><input id="invoiceDate" type="date"></div>
+                </div>
             </div>
             <p id="invoiceSessionNote" hidden style="color:var(--text-2);font-size:13px;margin-bottom:12px;">אין חיבור לענן. ההוצאה תישמר רק עד רענון הדף או סגירתו.</p>
             <div class="rich-modal-actions">
