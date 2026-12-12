@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b14">
+    <title>BIOLAB - מערכת ניהול מעבדות ☁️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body lang="he">
+
+    <!-- Icon sprite (Lucide-style line icons, 24px grid, 1.8 stroke) -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <defs>
+            <g id="g-stroke" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></g>
+        </defs>
+        <symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20.5 7.25v9.5L12 21.5 3.5 16.75v-9.5Z"/><path d="M10 7.5v3.6l-2.5 4.4a.8.8 0 0 0 .7 1.2h7.6a.8.8 0 0 0 .7-1.2L14 11.1V7.5"/><path d="M9.2 7.5h5.6"/><path d="M8.8 13.6h6.4"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5l-5.1-10.1a2 2 0 0 1-.2-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+        <symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.3 9 5.1"/><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+        <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+        <symbol id="i-microscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></symbol>
+        <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+        <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+        <symbol id="i-shield-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+        <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+        <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+        <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.6L22 7H5.1"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
+        <symbol id="i-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+        <symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.6v16.2a1 1 0 0 1-1.2 1l-5-1.1a1 1 0 0 1-.8-1V5.4a2 2 0 0 1 1.6-2l3-.7a2 2 0 0 1 2.4 2Z"/></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.2 3.1"/><path d="M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.7 18-8-14a2 2 0 0 0-3.4 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3a2 2 0 0 0 .8-.5z"/><path d="m15 5 4 4"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6M9 17h4"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1Z"/></symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"/><circle cx="12" cy="13" r="3"/></symbol>
+        <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+        <symbol id="i-siren" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.9 4.9l.7.7"/></symbol>
+    </svg>
+
+    <!-- Animated molecular background (auth screens) -->
+    <canvas id="bioCanvas" class="bio-canvas" aria-hidden="true"></canvas>
+
+    <!-- Boot splash -->
+    <div id="bootSplash" class="boot-splash" aria-hidden="true">
+        <div class="helix" data-rungs="14"></div>
+        <div class="boot-brand">BIOLAB</div>
+                <div class="boot-bar"><span></span></div>
+    </div>
+
+    <!-- Debug Panel -->
+    <div id="debugPanel" class="debug-panel">
+        <h4>
+            <span data-i18n="debugConsole">🐛 DEBUG CONSOLE</span>
+            <button class="debug-close" onclick="toggleDebug()" aria-label="סגור">✕</button>
+        </h4>
+        <div id="debugContent"></div>
+    </div>
+
+    <div id="syncIndicator" class="sync-indicator hidden" style="display: none !important;" role="status" aria-live="polite">
+        <span id="syncIcon">☁️</span>
+        <span id="syncText" data-i18n="synced">מסונכרן</span>
+    </div>
+
+    <!-- ===== Lab Code Screen ===== -->
+    <div id="labCodeScreen" class="auth-screen" style="display:flex; z-index:1003;">
+        <section class="biolab-login-card auth-card" aria-live="polite">
+            <div class="auth-logo"><svg><use href="#i-logo"/></svg></div>
+            <h1 class="auth-h1">BIOLAB</h1>
+            <p class="auth-p" data-i18n="subtitle">מערכת ניהול מעבדות מקצועית עם סנכרון בזמן אמת.</p>
+            <div class="biolab-login-form">
+                <div>
+                    <label for="labCodeInput" data-i18n="enterLabCode">קוד מעבדה</label>
+                    <input type="text" id="labCodeInput" placeholder="LAB-XXXXX" maxlength="20" autocomplete="off"
+                        onkeydown="if(event.key==='Enter') enterLabCode()">
+                </div>
+                <div class="biolab-login-message error" id="labCodeError"></div>
+                <button class="btn-login" onclick="enterLabCode()" id="labEnterBtn" data-i18n="enterLab">כניסה למעבדה
+                    🚀</button>
+                <p class="biolab-login-hint" data-i18n="labHint">הכנסו קוד מעבדה.</p>
+                <p class="auth-links auth-divider">אין לך חשבון? <a href="#" onclick="showBiolabSignup(); return false;">צור חשבון BIOLAB</a></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== BIOLAB account: sign-up ===== -->
+    <div id="biolabSignupScreen" class="auth-screen" style="display:none; z-index:1004;">
+        <section class="auth-card" aria-live="polite">
+            <div class="auth-logo"><svg><use href="#i-user"/></svg></div>
+            <h1 class="auth-h1">צור חשבון BIOLAB</h1>
+            <p class="auth-p">חשבון אחד עם האימייל שלך. הזינו את קוד המעבדה ותיכנסו מיד.</p>
+
+            <div id="signupForm">
+                <div class="form-group">
+                    <label for="signupFullName">שם מלא</label>
+                    <input type="text" id="signupFullName" placeholder="הכנס שם מלא" autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">אימייל</label>
+                    <input type="email" id="signupEmail" placeholder="name@example.com" autocomplete="email" dir="ltr">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">סיסמה</label>
+                    <div class="input-with-action">
+                        <input type="password" id="signupPassword" placeholder="לפחות 8 תווים" autocomplete="new-password">
+                        <button type="button" class="input-action" onclick="togglePasswordVisibility('signupPassword', this)" aria-label="הצג סיסמה"><svg><use href="#i-eye"/></svg></button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signupLabCode">קוד המעבדה להצטרפות</label>
+                    <input type="text" id="signupLabCode" placeholder="LAB-XXXXX" maxlength="20" autocomplete="off"
+                        oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter') submitBiolabSignup()">
+                </div>
+                <button class="btn-primary" id="signupSubmitBtn" onclick="submitBiolabSignup()">צור חשבון והיכנס</button>
+                <div id="signupError" role="alert"></div>
+                <p class="auth-links">כבר יש לך חשבון? <a href="#" onclick="closeBiolabSignup(); return false;">חזרה לכניסה</a></p>
+            </div>
+
+            <div id="signupDone" style="display:none;">
+                <div class="success-icon"><svg class="ico"><use href="#i-check"/></svg></div>
+                <p id="signupDoneText" class="auth-p" style="margin:8px 0 18px;"></p>
+                <button class="btn-primary" onclick="closeBiolabSignup()">חזרה לכניסה</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="godModePanel" class="god-mode-panel">
+        <div class="god-panel-content">
+            <div class="god-panel-header">
+                <h3 style="margin: 0;" data-i18n="godModeControlRoom">🛠️ God Mode Control Room</h3>
+                <button class="btn-delete" onclick="closeGodModePanel()" aria-label="סגור">✕</button>
+            </div>
+            <div id="godPanelBody" class="god-panel-body"></div>
+        </div>
+    </div>
+
+    <!-- ===== Admin Login - Direct Access ===== -->
+    <div id="adminLoginScreen" class="auth-screen" style="display:none; z-index:100;">
+        <div class="admin-login-box auth-card">
+            <div class="auth-logo is-gold"><svg><use href="#i-shield-check"/></svg></div>
+            <h1 class="auth-h1">BIOLAB</h1>
+            <p class="auth-p"><span data-i18n="adminPanel">👑 ADMIN PANEL</span> · <span data-i18n="adminSubtitle">גישה ישירה לפאנל ניהול</span></p>
+            <div class="form-group">
+                <label for="adminUsernameInput" data-i18n="username">שם משתמש</label>
+                <input type="text" id="adminUsernameInput" data-i18n-placeholder="enterUsername" placeholder="admin"
+                    value="admin">
+            </div>
+            <div class="form-group">
+                <label for="adminPasswordInput" data-i18n="password">סיסמה</label>
+                <div class="input-with-action">
+                    <input type="password" id="adminPasswordInput" data-i18n-placeholder="enterPassword"
+                        placeholder="סיסמה" autocomplete="current-password" onkeydown="if(event.key==='Enter') adminLogin()">
+                    <button type="button" class="input-action" onclick="togglePasswordVisibility('adminPasswordInput', this)" aria-label="הצג סיסמה"><svg><use href="#i-eye"/></svg></button>
+                </div>
+            </div>
+            <button class="btn-admin" onclick="adminLogin()" data-i18n="adminLogin">כניסה לפאנל ניהול 🔐</button>
+            <button class="btn-secondary-link" onclick="showLabCodeLogin()" data-i18n="backToLab">חזרה למעבדה</button>
+            <div id="adminLoginError"></div>
+        </div>
+    </div>
+
+    <!-- ===== User Login Screen ===== -->
+    <div id="loginScreen" class="auth-screen" style="display:none; z-index:100;">
+        <div class="login-box auth-card">
+            <div class="auth-logo"><svg><use href="#i-logo"/></svg></div>
+            <h1 class="auth-h1">BIOLAB</h1>
+            <p class="auth-p" id="loginLabName">מעבדה</p>
+
+            <!-- Tab switcher -->
+            <div class="login-tabs" role="tablist">
+                <button id="tabUserBtn" class="login-tab is-active" role="tab" onclick="switchLoginTab('user')"
+                    data-i18n="userLogin">👤 כניסת משתמש</button>
+                <button id="tabManagerBtn" class="login-tab" role="tab" onclick="switchLoginTab('manager')"
+                    data-i18n="labManagerLogin">👑 מנהל מעבדה</button>
+            </div>
+
+            <!-- User login -->
+            <div id="loginTabUser">
+                <div class="form-group">
+                    <label for="usernameInput" data-i18n="username">שם משתמש</label>
+                    <input type="text" id="usernameInput" data-i18n-placeholder="enterUsername"
+                        placeholder="הכנס שם משתמש">
+                </div>
+                <div class="form-group">
+                    <label for="passwordInput" data-i18n="password">סיסמה</label>
+                    <div class="input-with-action">
+                        <input type="password" id="passwordInput" data-i18n-placeholder="enterPassword"
+                            placeholder="הכנס סיסמה" onkeydown="if(event.key==='Enter') login()">
+                        <button type="button" class="input-action" onclick="togglePasswordVisibility('passwordInput', this)" aria-label="הצג סיסמה"><svg><use href="#i-eye"/></svg></button>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="login()" data-i18n="loginBtn">כניסה</button>
+                <div id="loginError"></div>
+                <p class="auth-links">
+                    אין לך חשבון? <a href="#" onclick="switchLoginTab('register')">בקש גישה מהמנהל</a>
+                </p>
+                <p class="auth-links auth-divider"><a href="#" onclick="showBiolabLogin(); return false;">כניסה עם חשבון BIOLAB</a></p>
+            </div>
+
+            <!-- BIOLAB account login (email) -->
+            <div id="loginTabBiolab" style="display:none;">
+                <div class="form-group">
+                    <label for="biolabEmailInput">אימייל של חשבון BIOLAB</label>
+                    <input type="email" id="biolabEmailInput" placeholder="name@example.com" autocomplete="email" dir="ltr">
+                </div>
+                <div class="form-group">
+                    <label for="biolabPasswordInput">סיסמה</label>
+                    <div class="input-with-action">
+                        <input type="password" id="biolabPasswordInput" placeholder="הכנס סיסמה" autocomplete="current-password" onkeydown="if(event.key==='Enter') biolabAccountLogin()">
+                        <button type="button" class="input-action" onclick="togglePasswordVisibility('biolabPasswordInput', this)" aria-label="הצג סיסמה"><svg><use href="#i-eye"/></svg></button>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="biolabAccountLogin()">כניסה עם חשבון BIOLAB</button>
+                <div id="biolabLoginError" role="alert"></div>
+                <p class="auth-links">
+                    <a href="#" onclick="biolabForgotPassword(); return false;">שכחתי סיסמה</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="#" onclick="showBiolabSignup(); return false;">צור חשבון</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="#" onclick="switchLoginTab('user'); return false;">חזרה</a>
+                </p>
+            </div>
+
+            <!-- User Registration -->
+            <div id="loginTabRegister" style="display:none;">
+                <div class="form-group">
+                    <label for="regUsernameInput" data-i18n="username">שם משתמש</label>
+                    <input type="text" id="regUsernameInput" placeholder="בחר שם משתמש">
+                </div>
+                <div class="form-group">
+                    <label for="regFullNameInput" data-i18n="fullNameLabel">שם מלא</label>
+                    <input type="text" id="regFullNameInput" placeholder="הכנס שם מלא">
+                </div>
+                <div class="form-group">
+                    <label for="regPasswordInput" data-i18n="password">סיסמה</label>
+                    <div class="input-with-action">
+                        <input type="password" id="regPasswordInput" placeholder="בחר סיסמה">
+                        <button type="button" class="input-action" onclick="togglePasswordVisibility('regPasswordInput', this)" aria-label="הצג סיסמה"><svg><use href="#i-eye"/></svg></button>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="submitRegistration()">שלח בקשת הצטרפות</button>
+                <div id="regError"></div>
+                <p class="auth-links">
+                    יש לך כבר חשבון? <a href="#" onclick="switchLoginTab('user')">חזור לכניסה</a>
+                </p>
+            </div>
+
+            <!-- Lab manager login -->
+            <div id="loginTabManager" style="display:none;">
+                <div class="form-group">
+                    <label for="labManagerPassword" data-i18n="labManagerPasswordLabel">סיסמת מנהל מעבדה</label>
+                    <div class="input-with-action">
+                        <input type="password" id="labManagerPassword" data-i18n-placeholder="enterLabManagerPassword"
+                            placeholder="הכנס סיסמת מנהל" onkeydown="if(event.key==='Enter') labManagerLogin()">
+                        <button type="button" class="input-action" onclick="togglePasswordVisibility('labManagerPassword', this)" aria-label="הצג סיסמה"><svg><use href="#i-eye"/></svg></button>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="labManagerLogin()" data-i18n="labManagerLoginBtn">👑 כניסה כמנהל מעבדה</button>
+                <div id="labManagerError"></div>
+                <p class="auth-links" data-i18n="labManagerHint">הסיסמה נקבעת על ידי מנהל המערכת הראשי</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Evacuation overlay ===== -->
+    <div id="labVacancyOverlay" style="position:fixed; inset:0; background:rgba(10,4,6,0.86); display:none; align-items:center; justify-content:center; z-index:2147483647; backdrop-filter:blur(6px); pointer-events:auto;" role="alertdialog" aria-labelledby="labVacancyTitle">
+        <div class="vacancy-card">
+            <div class="vacancy-icon"><svg><use href="#i-siren"/></svg></div>
+            <h2 id="labVacancyTitle" style="margin:0 0 10px; font-size:30px; font-weight:700;">המעבדה פונתה</h2>
+            <p id="labVacancyOverlayText" style="margin:0; color:#fecaca; font-size:17px; line-height:1.6; white-space:pre-line;">כל המסכים סומנו כמצב פינוי מרוכז.</p>
+            <button id="labVacancyOverlayExitBtn" onclick="toggleLabVacancy()" class="btn-primary" style="display:none; width:auto; margin-top:20px; background:#34d399; color:#04261a;">ביטול מצב חירום</button>
+        </div>
+    </div>
+
+    <!-- ===== Main Dashboard ===== -->
+    <div id="dashboardScreen" class="dashboard">
+        <div class="sidebar-scrim" onclick="closeNav()"></div>
+        <aside class="sidebar" id="appSidebar" aria-label="ניווט ראשי">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-mark"><svg><use href="#i-logo"/></svg></div>
+                    <div class="brand-text">
+                        <h2 class="brand-name">BIOLAB</h2>
+                        <span class="brand-sub" id="sidebarLabName">Lab Operations</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-menu" id="sidebarMenu"></nav>
+            <div class="sidebar-footer">
+                <div class="user-chip">
+                    <div class="user-avatar"><svg><use href="#i-user"/></svg></div>
+                    <div class="user-meta">
+                        <div class="user-name" id="userName"></div>
+                        <div class="user-role" id="userRole"></div>
+                    </div>
+                </div>
+                <div id="addLabSidebarBtn" style="display:none;">
+                    <button class="btn-add-lab-sidebar" onclick="openAddLabModal()"><svg class="ico"><use href="#i-plus"/></svg> הוסף מעבדה</button>
+                </div>
+                <button class="btn-logout" onclick="changeMyPassword()"><svg class="ico"><use href="#i-key"/></svg> שינוי סיסמה</button>
+                <button class="btn-logout" onclick="logout()"><svg class="ico"><use href="#i-logout"/></svg><span data-i18n="logout">יציאה</span></button>
+                <button class="btn-exit-lab" onclick="exitLab()"><svg class="ico"><use href="#i-door"/></svg><span data-i18n="exitLab">🚪 צא מהמעבדה</span></button>
+            </div>
+
+            <!-- Add Lab Modal -->
+            <div class="add-lab-modal-overlay" id="addLabModalOverlay"
+                onclick="if(event.target===this)closeAddLabModal()">
+                <div class="add-lab-modal" role="dialog" aria-labelledby="addLabTitle">
+                    <h3 id="addLabTitle"><svg class="ico"><use href="#i-building"/></svg> הוספת מעבדה חדשה</h3>
+                    <div class="add-lab-field">
+                        <label for="sidebarNewLabCode">קוד מעבדה</label>
+                        <input id="sidebarNewLabCode" type="text" placeholder="לדוגמה: LAB-010"
+                            oninput="this.value=this.value.toUpperCase()" style="font-family:var(--mono);direction:ltr;text-align:right;">
+                    </div>
+                    <div class="add-lab-field">
+                        <label for="sidebarNewLabName">שם המעבדה</label>
+                        <input id="sidebarNewLabName" type="text" placeholder="לדוגמה: מעבדת ירושלים">
+                    </div>
+                    <div class="add-lab-field">
+                        <label for="sidebarNewLabPass">סיסמת מנהל מעבדה <span style="color:var(--text-3);font-weight:400;">(אופציונלי)</span></label>
+                        <input id="sidebarNewLabPass" type="password" autocomplete="new-password" placeholder="סיסמה למנהל המעבדה">
+                    </div>
+                    <div class="add-lab-modal-btns">
+                        <button class="btn-confirm" onclick="submitAddLabFromSidebar()">הוסף מעבדה</button>
+                        <button class="btn-cancel-modal" onclick="closeAddLabModal()">ביטול</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-title">
+                    <button class="nav-toggle" onclick="toggleNav()" aria-label="פתח תפריט"><svg><use href="#i-menu"/></svg></button>
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="top-bar-buttons">
+                    <span class="live-pill" id="livePill"><span class="live-dot"></span><span id="livePillText">מקוון</span></span>
+                    <button class="btn-refresh" onclick="refreshData()" data-i18n-title="refreshData"><svg class="ico"><use href="#i-refresh"/></svg><span class="btn-label"
+                            data-i18n="refresh">רענן</span></button>
+                    <button class="theme-toggle" onclick="toggleTheme()" data-i18n-title="toggleMode" aria-label="מצב תצוגה"><svg class="ico"><use href="#i-contrast"/></svg></button>
+                </div>
+            </header>
+            <div class="content-area" id="contentArea"></div>
+        </main>
+    </div>
+
+    <script src="https://apis.google.com/js/api.js" onload="gapiLoaded()" async defer></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="index.js"></script>
+
+    <!-- Custom Rich Edit Modal Container -->
+    <div id="richModal" class="rich-modal" onclick="closeRichModal(event)">
+        <div class="rich-modal-content" role="dialog" aria-labelledby="richModalTitle">
+            <button class="rich-modal-close" onclick="closeRichModal(event, true)" aria-label="סגור">✕</button>
+            <h3 id="richModalTitle">ערוך פריט</h3>
+            <form id="richModalForm" onsubmit="submitRichModal(event)" style="display: flex; flex-direction: column;">
+                <div id="richModalFields" class="rich-modal-fields"></div>
+                <div id="richModalError" class="error-message" role="alert" style="display:none;margin:0 0 12px;"></div>
+                <div class="rich-modal-actions">
+                    <button type="submit" class="btn-primary" id="richModalSubmitBtn">שמור</button>
+                    <button type="button" class="btn-delete" onclick="closeRichModal(event, true)">ביטול</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MSDS Inline Preview Modal -->
+    <div id="msdsPreviewModal" class="rich-modal" onclick="closeMsdsPreviewModal(event)">
+        <div class="rich-modal-content"
+            style="max-width: 760px; width: 92%; height: 80vh; display: flex; flex-direction: column;">
+            <button class="rich-modal-close" onclick="closeMsdsPreviewModal(event, true)" aria-label="סגור">✕</button>
+            <h3 id="msdsPreviewTitle">תצוגה מקדימה של MSDS</h3>
+            <div id="msdsPreviewContent"
+                style="flex: 1; overflow: auto; background: var(--surface-2); border-radius: 12px; padding: 15px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice scan/upload modal -->
+    <div id="invoiceModal" class="rich-modal" onclick="if(event.target===this)closeInvoiceScanner()">
+        <div class="rich-modal-content" style="max-width:620px;width:92%;" role="dialog" aria-labelledby="invoiceTitle">
+            <button class="rich-modal-close" onclick="closeInvoiceScanner()" aria-label="סגור">✕</button>
+            <h3 id="invoiceTitle" style="margin-bottom:6px;">סריקת חשבונית</h3>
+            <p style="color:var(--text-3);font-size:13px;margin-bottom:16px;">צלמו את החשבונית או בחרו תמונה / PDF. הקובץ יישמר יחד עם הוצאה חדשה.</p>
+            <label for="invoiceFileInput" class="drag-drop-zone" style="display:block;margin:0 0 16px;">
+                <span class="icon" style="color:var(--primary);"><svg class="ico" style="width:28px;height:28px;"><use href="#i-camera"/></svg></span>
+                <p><strong style="color:var(--text);">צלם או בחר חשבונית</strong><br>תמונה או PDF עד 4MB</p>
+            </label>
+            <input id="invoiceFileInput" type="file" accept="image/*,application/pdf" capture="environment" onchange="handleInvoiceFile(this)" style="display:none;">
+            <img id="invoicePreview" alt="תצוגה מקדימה של החשבונית" style="display:none;max-width:100%;max-height:300px;object-fit:contain;margin:0 auto 16px;border-radius:12px;border:1px solid var(--border);">
+            <div class="rich-modal-fields">
+                <div class="rich-modal-field"><label for="invoiceName">שם ספק</label><input id="invoiceName" type="text" placeholder="שם העסק / הספק"></div>
+                <div class="rich-modal-field"><label for="invoiceItemName">שם הפריט</label><input id="invoiceItemName" type="text" placeholder="מה נרכש"></div>
+                <div class="rich-modal-field"><label for="invoiceAmount">סכום (₪)</label><input id="invoiceAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+                <div class="rich-modal-field"><label for="invoiceDate">תאריך חשבונית</label><input id="invoiceDate" type="date"></div>
+            </div>
+            <div class="rich-modal-actions">
+                <button type="button" class="btn-primary" onclick="saveScannedInvoice()">שמור הוצאה וחשבונית</button>
+                <button type="button" class="btn-delete" onclick="closeInvoiceScanner()">ביטול</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Set Lab Manager Password Modal -->
+    <div id="setPasswordModal" class="pw-modal" style="display:none;">
+        <div class="pw-modal-box" role="dialog" aria-labelledby="setPwTitle">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+                <div class="brand-mark is-gold" style="width:40px;height:40px;"><svg><use href="#i-key"/></svg></div>
+                <h3 id="setPwTitle">קביעת סיסמת מנהל מעבדה</h3>
+            </div>
+            <p id="setPasswordModalDesc" class="muted" style="margin:0 0 22px;"></p>
+            <label for="setPasswordInput" class="field-label">סיסמה חדשה</label>
+            <input id="setPasswordInput" type="password" autocomplete="new-password" placeholder="הכנס סיסמה חדשה"
+                onkeydown="if(event.key==='Enter') confirmSetPassword()">
+            <p class="muted" style="font-size:12px;margin:8px 0 14px;">לפחות 8 תווים. אם חשבון המנהל כבר קיים, איפוס סיסמה מתבצע ב-Firebase Console.</p>
+            <div id="setPasswordMsg" style="min-height:20px;font-size:13px;" role="status"></div>
+            <div class="pw-modal-actions">
+                <button class="btn-primary" onclick="confirmSetPassword()">שמור סיסמה</button>
+                <button class="btn-cancel-modal" onclick="closeSetPasswordModal()">ביטול</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="labModulesModal" class="pw-modal" style="display:none;">
+        <div class="pw-modal-box lab-modules-box" role="dialog" aria-labelledby="labModulesTitle">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+                <div class="brand-mark" style="width:40px;height:40px;"><svg><use href="#i-sliders"/></svg></div>
+                <h3 id="labModulesTitle">ניהול גישה למודולים</h3>
+            </div>
+            <p id="labModulesDesc" class="muted" style="margin:0 0 14px;"></p>
+            <div class="lab-modules-tools">
+                <span id="labModulesCount" class="muted"></span>
+                <span style="display:flex;gap:6px;">
+                    <button type="button" class="chip-btn" onclick="setAllLabModules(true)">הפעל הכל</button>
+                    <button type="button" class="chip-btn" onclick="setAllLabModules(false)">כבה הכל</button>
+                </span>
+            </div>
+            <div id="labModulesList" class="lab-modules-list"></div>
+            <div id="labModulesMsg" style="min-height:20px;font-size:13px;margin-top:10px;" role="status"></div>
+            <div class="pw-modal-actions">
+                <button id="labModulesSaveBtn" class="btn-primary" onclick="saveLabModules()" disabled>שמור שינויים</button>
+                <button class="btn-cancel-modal" onclick="closeLabModulesModal()">ביטול שינויים</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="appCredits" class="app-credits" style="display: none; position: fixed; bottom: 15px; right: 15px; z-index: 9999; direction: ltr; text-align: left; padding: 15px 20px; pointer-events: none;">
+        Yonatan Lavee - Programmer<br>
+        Assaf Lavee - Programmer<br>
+        Itamar Ben Ami - Programmer<br>
+        Itamar Brickman - Programmer<br>
+        Jonathan Veisser - Programming Team Leader
+    </div>
+</body>
+
+</html>
