@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#070b14">
-    <title>BIOLAB - מערכת ניהול מעבדות ☁️</title>
+    <meta name="theme-color" content="#101315">
+    <title>BIOLAB - מערכת ניהול מעבדות</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -64,15 +64,6 @@
     </svg>
 
     <!-- Animated molecular background (auth screens) -->
-    <canvas id="bioCanvas" class="bio-canvas" aria-hidden="true"></canvas>
-
-    <!-- Boot splash -->
-    <div id="bootSplash" class="boot-splash" aria-hidden="true">
-        <div class="helix" data-rungs="14"></div>
-        <div class="boot-brand">BIOLAB</div>
-                <div class="boot-bar"><span></span></div>
-    </div>
-
     <!-- Debug Panel -->
     <div id="debugPanel" class="debug-panel">
         <h4>
@@ -92,18 +83,17 @@
         <section class="biolab-login-card auth-card" aria-live="polite">
             <div class="auth-logo"><svg><use href="#i-logo"/></svg></div>
             <h1 class="auth-h1">BIOLAB</h1>
-            <p class="auth-p" data-i18n="subtitle">מערכת ניהול מעבדות מקצועית עם סנכרון בזמן אמת.</p>
+            <p class="auth-p" data-i18n="subtitle">מלאי, ציוד והזמנות של המעבדה במקום אחד</p>
             <div class="biolab-login-form">
                 <div>
                     <label for="labCodeInput" data-i18n="enterLabCode">קוד מעבדה</label>
                     <input type="text" id="labCodeInput" placeholder="LAB-XXXXX" maxlength="20" autocomplete="off"
+                        dir="ltr" spellcheck="false" autocapitalize="characters" aria-describedby="labCodeError"
                         onkeydown="if(event.key==='Enter') enterLabCode()">
                 </div>
-                <div class="biolab-login-message error" id="labCodeError"></div>
-                <button class="btn-login" onclick="enterLabCode()" id="labEnterBtn" data-i18n="enterLab">כניסה למעבדה
-                    🚀</button>
-                <p class="biolab-login-hint" data-i18n="labHint">הכנסו קוד מעבדה.</p>
-                <p class="auth-links auth-divider">אין לך חשבון? <a href="#" onclick="showBiolabSignup(); return false;">צור חשבון BIOLAB</a></p>
+                <div class="biolab-login-message error" id="labCodeError" role="alert"></div>
+                <button class="btn-login" onclick="enterLabCode()" id="labEnterBtn" data-i18n="enterLab">כניסה למעבדה</button>
+                <p class="auth-links auth-divider"><a href="#" onclick="showBiolabSignup(); return false;" data-i18n="createBiolabAccount">יצירת חשבון BIOLAB</a></p>
             </div>
         </section>
     </div>
@@ -324,7 +314,7 @@
                 </div>
                 <button class="btn-logout" onclick="changeMyPassword()"><svg class="ico"><use href="#i-key"/></svg> שינוי סיסמה</button>
                 <button class="btn-logout" onclick="logout()"><svg class="ico"><use href="#i-logout"/></svg><span data-i18n="logout">יציאה</span></button>
-                <button class="btn-exit-lab" onclick="exitLab()"><svg class="ico"><use href="#i-door"/></svg><span data-i18n="exitLab">🚪 צא מהמעבדה</span></button>
+                <button class="btn-exit-lab" onclick="exitLab()"><svg class="ico"><use href="#i-door"/></svg><span data-i18n="exitLab">יציאה מהמעבדה</span></button>
             </div>
 
             <!-- Add Lab Modal -->
@@ -355,7 +345,7 @@
         <main class="main-content">
             <header class="top-bar">
                 <div class="top-bar-title">
-                    <button class="nav-toggle" onclick="toggleNav()" aria-label="פתח תפריט"><svg><use href="#i-menu"/></svg></button>
+                    <button class="nav-toggle" onclick="toggleNav()" aria-label="תפריט ניווט" aria-controls="appSidebar" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
                     <h2 id="pageTitle">Dashboard</h2>
                 </div>
                 <div class="top-bar-buttons">

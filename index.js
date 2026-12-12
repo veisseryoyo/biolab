@@ -258,7 +258,7 @@ function closeMsdsPreviewModal(event, force = false) {
 const translations = {
     he: {
         firebaseBadge: "Firebase Realtime Database 🔥",
-        subtitle: "מערכת ניהול מעבדות מקצועית עם סנכרון בזמן אמת.",
+        subtitle: "מלאי, ציוד והזמנות של המעבדה במקום אחד",
         infoTitle: "ניהול מעבדה",
         infoSubtext: "כל הכלים במקום אחד, מציגים פעילות בזמן אמת ומאפשרים החלטות מהירות.",
         features: ["סנכרון Firebase בזמן אמת", "ממשק מודולרי נקי", "אבטחה חזקה בענן Google", "יומן פעילות מלא", "ייצוא דוחות בלחיצה אחת"],
@@ -266,19 +266,26 @@ const translations = {
         labCodes: ["LAB-001 - מעבדת ננו-חומרים", "LAB-002 - מעבדת ביוכימיה", "LAB-003 - מעבדת תהליכים", "TEST-LAB - סביבה לבדיקות", "ADMIN - גישה מלאה מנהלים"],
         labHint: "הכנסו קוד מעבדה או השתמשו בכניסה רגילה",
         adminSubtitle: "גישה ישירה לפאנל ניהול",
-        enterLabCode: "הזן קוד מעבדה",
-        enterLab: "כניסה למעבדה 🚀",
+        enterLabCode: "קוד מעבדה",
+        enterLab: "כניסה למעבדה",
+        createBiolabAccount: "יצירת חשבון BIOLAB",
+        labOverview: "מצב המעבדה",
+        labOverviewCaption: "המעבדה במבט אחד",
+        experimentsInProgress: "ניסויים בביצוע",
+        expiryCheckCount: "פריטים לבדיקה לפי תוקף",
+        openSafetyCount: "אירועי בטיחות פתוחים",
+        recordsByModule: "פריטים במעבדה לפי מודול",
         loginSubtitle: "מערכת ניהול מעבדות מסונכרנת",
-        adminLogin: "כניסה לפאנל ניהול 🔐",
+        adminLogin: "כניסה לניהול",
         backToLab: "חזרה למעבדה",
         adminAccess: "🔐 כניסת אדמין",
         username: "שם משתמש",
         password: "סיסמה",
         loginBtn: "כניסה",
         logout: "יציאה",
-        exitLab: "🚪 צא מהמעבדה",
+        exitLab: "יציאה מהמעבדה",
         refresh: "רענן",
-        siteTitle: "BIOLAB - מערכת ניהול מעבדות ☁️",
+        siteTitle: "BIOLAB - מערכת ניהול מעבדות",
         dashboard: "🏠 לוח בקרה",
         experiments: "🧪 ניסויים",
         inventory: "📦 מלאי",
@@ -491,7 +498,7 @@ const translations = {
     },
     en: {
         firebaseBadge: "Firebase Realtime Database 🔥",
-        subtitle: "Professional lab management with live sync and monitoring.",
+        subtitle: "Lab inventory, equipment and orders in one place",
         infoTitle: "Command the lab",
         infoSubtext: "Unified observability, secure access, and fast sync.",
         features: ["Live Firebase synchronization", "Clean modular interface", "Google-powered security", "Full audit trail", "Export-ready reports"],
@@ -500,18 +507,25 @@ const translations = {
         labHint: "Type your lab code or use your credentials",
         adminSubtitle: "Direct access to admin panel",
         enterLabCode: "Enter lab code",
-        enterLab: "Enter Lab 🚀",
+        enterLab: "Enter lab",
+        createBiolabAccount: "Create a BIOLAB account",
+        labOverview: "Lab overview",
+        labOverviewCaption: "Your lab at a glance",
+        experimentsInProgress: "Experiments in progress",
+        expiryCheckCount: "Items to check for expiry",
+        openSafetyCount: "Open safety incidents",
+        recordsByModule: "Lab records by module",
         loginSubtitle: "Synchronized Laboratory Management System",
-        adminLogin: "Admin Panel Login 🔐",
+        adminLogin: "Admin sign-in",
         backToLab: "Back to Lab",
         adminAccess: "🔐 Admin Access",
         username: "Username",
         password: "Password",
         loginBtn: "Login",
         logout: "Logout",
-        exitLab: "🚪 Exit Lab",
+        exitLab: "Exit lab",
         refresh: "Refresh",
-        siteTitle: "BIOLAB - Laboratory Management System ☁️",
+        siteTitle: "BIOLAB - Laboratory Management System",
         dashboard: "🏠 Dashboard",
         experiments: "🧪 Experiments",
         inventory: "📦 Inventory",
@@ -724,7 +738,7 @@ const translations = {
     },
     ru: {
         firebaseBadge: "Firebase Realtime Database 🔥",
-        subtitle: "Профессиональная платформа управления лабораторией с мгновенной синхронизацией.",
+        subtitle: "Запасы, оборудование и заказы лаборатории в одном месте",
         infoTitle: "Контроль лаборатории",
         infoSubtext: "Безопасность Google, мониторинг и синхронизация в один клик.",
         features: ["Синхронизация Firebase в реальном времени", "Чистый модульный интерфейс", "Безопасность от Google", "Полный журнал событий", "Отчеты и экспорт"],
@@ -733,18 +747,25 @@ const translations = {
         labHint: "Введите код лаборатории или используйте учетные данные",
         adminSubtitle: "Прямой доступ к панели администратора",
         enterLabCode: "Введите код лаборатории",
-        enterLab: "Войти 🚀",
+        enterLab: "Войти в лабораторию",
+        createBiolabAccount: "Создать аккаунт BIOLAB",
+        labOverview: "Обзор лаборатории",
+        labOverviewCaption: "Лаборатория с первого взгляда",
+        experimentsInProgress: "Текущие эксперименты",
+        expiryCheckCount: "Позиции с истекающим сроком",
+        openSafetyCount: "Открытые инциденты",
+        recordsByModule: "Записи по модулям",
         loginSubtitle: "Система управления лабораторией",
-        adminLogin: "Вход администратора 🔐",
+        adminLogin: "Вход администратора",
         backToLab: "Назад к лаборатории",
         adminAccess: "🔐 Доступ админа",
         username: "Имя пользователя",
         password: "Пароль",
         loginBtn: "Войти",
         logout: "Выход",
-        exitLab: "🚪 Выйти",
+        exitLab: "Выйти из лаборатории",
         refresh: "Обновить",
-        siteTitle: "BIOLAB - Система управления лабораторией ☁️",
+        siteTitle: "BIOLAB - Система управления лабораторией",
         dashboard: "🏠 Панель",
         experiments: "🧪 Эксперименты",
         inventory: "📦 Инвентарь",
@@ -940,7 +961,7 @@ const translations = {
     },
     ar: {
         firebaseBadge: "Firebase Realtime Database 🔥",
-        subtitle: "نظام احترافي لإدارة المختبرات مع تزامن مباشر.",
+        subtitle: "مخزون المختبر ومعداته وطلباته في مكان واحد",
         infoTitle: "تحكم في المختبر",
         infoSubtext: "أدوات كاملة، أمان Google، وتزامن سريع.",
         features: ["تزامن Firebase الفعلي", "واجهة واضحة ومبسطة", "أمان من Google", "سجل نشاط كامل", "تقارير جاهزة للتصدير"],
@@ -949,18 +970,25 @@ const translations = {
         labHint: "أدخل رمز المختبر أو استخدم بيانات الدخول",
         adminSubtitle: "وصول مباشر للوحة الإدارة",
         enterLabCode: "أدخل رمز المختبر",
-        enterLab: "دخول للمختبر 🚀",
+        enterLab: "دخول المختبر",
+        createBiolabAccount: "إنشاء حساب BIOLAB",
+        labOverview: "نظرة عامة على المختبر",
+        labOverviewCaption: "المختبر في لمحة",
+        experimentsInProgress: "التجارب الجارية",
+        expiryCheckCount: "عناصر للتحقق من صلاحيتها",
+        openSafetyCount: "حوادث السلامة المفتوحة",
+        recordsByModule: "سجلات المختبر حسب الوحدة",
         loginSubtitle: "نظام إدارة المختبرات",
-        adminLogin: "دخول لوحة الإدارة 🔐",
+        adminLogin: "دخول لوحة الإدارة",
         backToLab: "العودة للمختبر",
         adminAccess: "🔐 وصول المدير",
         username: "اسم المستخدم",
         password: "كلمة المرور",
         loginBtn: "دخول",
         logout: "خروج",
-        exitLab: "🚪 خروج",
+        exitLab: "الخروج من المختبر",
         refresh: "تحديث",
-        siteTitle: "BIOLAB - نظام إدارة المختبرات ☁️",
+        siteTitle: "BIOLAB - نظام إدارة المختبرات",
         dashboard: "🏠 لوحة التحكم",
         experiments: "🧪 التجارب",
         inventory: "📦 المخزون",
@@ -2006,7 +2034,7 @@ async function enterLabCode() {
     // All other codes → regular user login
     // Show lab name on login screen
     const nameEl = document.getElementById('loginLabName');
-    if (nameEl) nameEl.textContent = '🔬 ' + (labInfoVal.name || labCode);
+    if (nameEl) nameEl.textContent = labInfoVal.name || labCode;
     showLoginScreen();
 }
 
@@ -2392,6 +2420,7 @@ function toggleTheme() {
     document.body.classList.toggle('light-mode');
     localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
     logDebug('Theme changed', 'info');
+    if (currentTab === 'dashboard' || currentTab === 'reports') initCharts(currentTab);
 }
 
 function toggleSyncIndicator() {
@@ -2740,8 +2769,9 @@ function renderMenu() {
 
     menu.innerHTML = userPermissions.map((tab) => {
         const isAdminOnly = tab === 'admin-panel' || tab === 'users';
+        const isActive = tab === currentTab;
         const title = stripLeadingEmoji(getTabTitle(tab));
-        return `<button class="menu-item ${isAdminOnly ? 'admin-only' : ''} ${tab === currentTab ? 'active' : ''}" onclick="changeTab('${tab}')">
+        return `<button type="button" class="menu-item ${isAdminOnly ? 'admin-only' : ''} ${isActive ? 'active' : ''}" data-tab="${tab}"${isActive ? ' aria-current="page"' : ''} onclick="changeTab('${tab}')">
             <span class="menu-icon">${uiIcon(TAB_ICONS[tab] || 'file')}</span><span>${title}</span>
         </button>`;
     }).join('');
@@ -2766,13 +2796,15 @@ function changeTab(tab) {
 
     const items = document.querySelectorAll('.menu-item');
     items.forEach((item) => {
-        item.classList.toggle('active', item.getAttribute('onclick').includes(`'${tab}'`));
+        const isActive = item.dataset.tab === tab;
+        item.classList.toggle('active', isActive);
+        if (isActive) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
     });
 
     logDebug('Changed tab to: ' + tab, 'info');
     renderContent();
-    updateLivePill();
-    playEnterFx();
+    refreshLiveBits();
 }
 
 // ============ ADD LAB MODAL (SIDEBAR) ============
@@ -3773,31 +3805,29 @@ function renderExpiryBadge(item) {
     const d = getDaysToExpiry(item);
     const st = getExpiryStatus(item);
     if (st === 'none') return '';
-    const map = {
-        expired: { c: '#f87171', bg: '#ef444422', txt: `⛔ פג תוקף (${item.expiryDate})` },
-        soon: { c: '#fbbf24', bg: '#f59e0b22', txt: `⏳ פג בעוד ${d} ימים (${item.expiryDate})` },
-        ok: { c: '#34d399', bg: '#10b98122', txt: `📅 תוקף: ${item.expiryDate}` }
-    };
-    const m = map[st];
-    return `<div style="display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:${m.bg};color:${m.c};border:1px solid ${m.c}55;">${m.txt}</div>`;
+    const date = new Intl.DateTimeFormat('he-IL', { dateStyle: 'short' }).format(new Date(item.expiryDate + 'T00:00:00'));
+    const label = st === 'expired' ? 'פג תוקף' : st === 'soon' ? (d === 0 ? 'פג תוקף היום' : d === 1 ? 'יפוג מחר' : `יפוג בעוד ${d} ימים`) : 'תאריך תפוגה';
+    return `<div class="expiry-label is-${st}">${uiIcon(st === 'ok' ? 'calendar' : 'alert')}<span>${label} · <bdi>${date}</bdi></span></div>`;
 }
 
 // פרטי חומר בכרטיס
 function renderInventoryDetails(item) {
-    const row = (icon, label, val) => val ? `<div style="margin-bottom:4px;">${icon} <strong>${label}:</strong> ${val}</div>` : '';
-    const sku = item.internalSku ? `<span style="font-family:monospace;direction:ltr;display:inline-block;background:rgba(59,130,246,0.15);padding:1px 8px;border-radius:6px;color:#93c5fd;">${sanitizeHTML(item.internalSku)}</span>` : '';
-    const phone = item.vendorPhone ? ` · <span style="direction:ltr;display:inline-block;">${sanitizeHTML(item.vendorPhone)}</span>` : '';
-    const supplierLine = item.supplier ? sanitizeHTML(item.supplier) + phone : '';
-    const hazard = (item.hazardClass && item.hazardClass !== 'none') ? `<span style="color:#fb923c;font-weight:600;">${sanitizeHTML(optionLabel(HAZARD_CLASSES, item.hazardClass))}</span>` : '';
-    return renderExpiryBadge(item)
-        + row('🔖', 'מק"ט BIOLAB', sku)
-        + row('🏭', 'מק"ט ספק', item.vendorSku ? `<span style="direction:ltr;display:inline-block;">${sanitizeHTML(item.vendorSku)}</span>` : '')
-        + row('🏢', 'ספק', supplierLine)
-        + row('🗂️', 'אצווה', item.batchNumber ? `<span style="direction:ltr;display:inline-block;font-family:monospace;background:rgba(167,139,250,0.15);padding:1px 8px;border-radius:6px;color:#c4b5fd;">${sanitizeHTML(item.batchNumber)}</span>` : '')
-        + row('📏', 'יחידת מידה', item.unit ? sanitizeHTML(item.unit) : '')
-        + row('🌡️', 'אחסון', sanitizeHTML(formatStorage(item.storageCondition)))
-        + row('📍', 'מיקום', item.location ? sanitizeHTML(item.location) : '')
-        + row('⚠️', 'סיכון', hazard);
+    const row = (label, val) => val ? `<div class="inventory-meta-row"><dt>${label}</dt><dd>${val}</dd></div>` : '';
+    const isolate = val => val ? `<bdi>${sanitizeHTML(val)}</bdi>` : '';
+    const code = val => val ? `<bdi class="mono inventory-code" dir="ltr">${sanitizeHTML(val)}</bdi>` : '';
+    const phone = item.vendorPhone ? `<bdi dir="ltr">${sanitizeHTML(item.vendorPhone)}</bdi>` : '';
+    const hazard = item.hazardClass && item.hazardClass !== 'none' ? `<bdi class="inventory-hazard">${sanitizeHTML(optionLabel(HAZARD_CLASSES, item.hazardClass))}</bdi>` : '';
+    const rows = [
+        row('מק״ט BIOLAB', code(item.internalSku)),
+        row('מק״ט ספק', code(item.vendorSku)),
+        row('ספק', [isolate(item.supplier), phone].filter(Boolean).join(' · ')),
+        row('אצווה', code(item.batchNumber)),
+        row('יחידת מידה', isolate(item.unit)),
+        row('אחסון', isolate(formatStorage(item.storageCondition))),
+        row('מיקום', isolate(item.location)),
+        row('סיכון', hazard)
+    ].join('');
+    return renderExpiryBadge(item) + (rows ? `<dl class="inventory-meta">${rows}</dl>` : '');
 }
 
 // ---- חיפוש מהיר (US-1.3) ----
@@ -3837,20 +3867,29 @@ function renderInventorySearchBar() {
         </div>`;
 }
 
+// Open the inventory with the expiry filter applied, including when starting on the dashboard.
+function openExpiringInventory() {
+    if (!isModuleEnabled('inventory')) return;
+    activeFilters.inventory = 'expiring';
+    inventorySearchQuery = '';
+    changeTab('inventory');
+    document.querySelector('.filter-chip[aria-pressed="true"]')?.focus();
+}
+
 // ---- התראת תוקף (US-1.2) ----
 function renderInventoryExpiryBanner() {
     const expired = inventory.filter(i => getExpiryStatus(i) === 'expired').length;
     const soon = inventory.filter(i => getExpiryStatus(i) === 'soon').length;
     if (!expired && !soon) return '';
     const parts = [];
-    if (expired) parts.push(`<strong style="color:var(--danger);">${expired}</strong> חומרים שפג תוקפם`);
-    if (soon) parts.push(`<strong style="color:var(--warning);">${soon}</strong> חומרים שיפוג תוקפם ב-${EXPIRY_WARNING_DAYS} הימים הקרובים`);
+    if (expired) parts.push(`<span>פג תוקף: <strong class="expiry-count is-expired">${expired}</strong></span>`);
+    if (soon) parts.push(`<span>עד ${EXPIRY_WARNING_DAYS} יום: <strong class="expiry-count">${soon}</strong></span>`);
     return `
-        <div class="alert-banner" role="button" tabindex="0" onclick="setFilter('inventory','expiring')" onkeydown="if(event.key==='Enter')setFilter('inventory','expiring')">
+        <button type="button" class="alert-banner" onclick="openExpiringInventory()">
             ${uiIcon('alert')}
-            <span><strong>התראת תוקף:</strong> ${parts.join(' · ')}</span>
-            <span class="alert-cta">הצג חומרים</span>
-        </div>`;
+            <span><strong>התראת תוקף:</strong> ${parts.join(' <span aria-hidden="true">·</span> ')}</span>
+            <span class="alert-cta">לבדיקת חומרים</span>
+        </button>`;
 }
 
 // ---- טופס חומר (US-1.1 + US-1.2) ----
@@ -4432,7 +4471,7 @@ function renderTabContent(category) {
             badgeContent = `<span class="pill ${isIncome ? 'is-success' : 'is-danger'}">${isIncome ? '↑ הכנסה' : '↓ הוצאה'} ${(parseFloat(item.amount) || 0).toLocaleString('he-IL')}₪</span>`;
         } else if (category === 'inventory') {
             const low = (parseFloat(item.quantity) || 0) < (parseFloat(item.minQuantity) || 10);
-            badgeContent = `<span class="pill ${low ? 'is-warning' : 'is-success'}">כמות: ${item.quantity || 0}${item.unit ? ' ' + sanitizeHTML(item.unit) : ''}</span>`;
+            badgeContent = `<span class="inventory-quantity${low ? ' is-low' : ''}">כמות: <bdi>${sanitizeHTML(String(item.quantity || 0))}</bdi></span>`;
         } else if (item.status) {
             badgeContent = `<span class="pill">${sanitizeHTML(String(item.status))}</span>`;
         } else if (item.severity) {
@@ -4452,7 +4491,7 @@ function renderTabContent(category) {
                         ${category === 'experiments' && item.owner ? `<div><strong>אחראי:</strong> ${sanitizeHTML(item.owner)}</div>` : ''}
                         ${category === 'experiments' && (item.startDate || item.endDate) ? `<div><strong>תקופה:</strong> ${item.startDate || 'לא נקבע'}${item.endDate ? ' — ' + item.endDate : ''}</div>` : ''}
                         ${category === 'experiments' && item.objective ? `<div style="margin-top:6px;"><strong>מטרה:</strong> ${sanitizeHTML(item.objective)}</div>` : ''}
-                        ${category === 'inventory' && item.category ? `<div><strong>קטגוריה:</strong> ${sanitizeHTML(item.category)}</div>` : ''}
+                        ${category === 'inventory' && item.category ? `<div><strong>${t('category')}:</strong> <bdi>${sanitizeHTML(t(item.category))}</bdi></div>` : ''}
                         ${category === 'inventory' ? renderInventoryDetails(item) : ''}
                         ${category === 'equipment' && item.usageHours ? `<div><strong>שעות שימוש:</strong> ${item.usageHours}</div>` : ''}
                         ${category === 'orders' && item.supplier ? `<div><strong>ספק:</strong> ${sanitizeHTML(item.supplier)}</div>` : ''}
@@ -5007,8 +5046,8 @@ function initCharts(tab) {
                     ],
                     backgroundColor: isDark ? 'rgba(45, 212, 191, 0.75)' : 'rgba(13, 148, 136, 0.8)',
                     hoverBackgroundColor: isDark ? '#5eead4' : '#0f766e',
-                    borderRadius: 6,
-                    maxBarThickness: 36
+                    borderRadius: 3,
+                    maxBarThickness: 32
                 }]
             },
             options: {
@@ -5019,7 +5058,7 @@ function initCharts(tab) {
                 },
                 scales: {
                     x: { grid: { color: gridColor }, ticks: { color: textColor } },
-                    y: { grid: { color: gridColor }, ticks: { color: textColor }, beginAtZero: true }
+                    y: { grid: { color: gridColor }, ticks: { color: textColor, precision: 0 }, beginAtZero: true }
                 }
             }
         });
@@ -5109,53 +5148,48 @@ function renderContent() {
         const activeExp = experiments.filter(e => e.status === 'in_progress').length;
         const expiringCount = isModuleEnabled('inventory') ? inventory.filter(i => ['expired', 'soon'].includes(getExpiryStatus(i))).length : 0;
         const brokenEq = equipment.filter(e => e.status === 'broken' || e.status === 'maintenance').length;
-        let kpiIndex = 1;
-        const kpi = (tab, icon, accent, label, value, foot) => !isModuleEnabled(tab) ? '' : `
-            <button class="stat-card" data-kpi="${tab}" style="--accent:${accent};--i:${kpiIndex++};cursor:pointer;font:inherit;color:inherit;" onclick="changeTab('${tab}')">
-                <span class="stat-icon">${uiIcon(icon)}</span>
-                <p>${stripLeadingEmoji(label)}</p>
-                <h3 data-count="${value}">${value}</h3>
+        const locale = currentLanguage;
+        const countFormat = new Intl.NumberFormat(locale, { numberingSystem: 'latn' });
+        const kpi = (tab, label, value, foot) => !isModuleEnabled(tab) ? '' : `
+            <button type="button" class="stat-card" data-kpi="${tab}" data-value="${value}" onclick="changeTab('${tab}')">
+                <span class="stat-label">${stripLeadingEmoji(label)}</span>
+                <span class="stat-value">${countFormat.format(value)}</span>
                 <span class="stat-foot">${foot}</span>
             </button>`;
-        const hour = new Date().getHours();
-        const greeting = hour < 5 ? 'לילה טוב' : hour < 12 ? 'בוקר טוב' : hour < 17 ? 'צהריים טובים' : hour < 22 ? 'ערב טוב' : 'לילה טוב';
-        const displayName = currentUser ? sanitizeHTML(currentUser.name || currentUser.username || '') : '';
         const labName = sanitizeHTML((labInfoData && labInfoData.name) || labCode || 'BIOLAB');
-        const today = new Date().toLocaleDateString('he-IL', { weekday: 'long', day: 'numeric', month: 'long' });
+        const today = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', numberingSystem: 'latn' }).format(new Date());
         const openSafety = safety.filter(x => !x.resolved).length;
-        const heroChip = (tab, icon, accent, n, label) => !isModuleEnabled(tab) ? '' : `<button class="hero-chip" style="--accent:${accent};" onclick="changeTab('${tab}')">${uiIcon(icon)}<b>${n}</b> ${label}</button>`;
-        const cellRing = (inset, dur, rev, cells) => `<div class="ring ${rev ? 'rev' : ''}" style="--inset:${inset}px;--dur:${dur}s;">${cells}</div>`;
-        const cell = (top, left, size, color, delay) => `<span class="cell" style="top:${top};left:${left};--s:${size}px;--c:${color};animation-delay:${delay}s;"></span>`;
+        const heroChip = (tab, icon, n, label, tone = 'neutral') => {
+            if (!isModuleEnabled(tab)) return '';
+            const action = tab === 'inventory' && n > 0 ? 'openExpiringInventory()' : `changeTab('${tab}')`;
+            return `<button type="button" class="hero-chip" data-tone="${n > 0 ? tone : 'neutral'}" onclick="${action}">${uiIcon(icon)}<b>${countFormat.format(n)}</b><span>${label}</span></button>`;
+        };
         const hero = `
-            <section class="hero-panel" style="--i:0;">
-                <div class="hero-copy">
-                    <span class="eyebrow"><span class="live-dot"></span> ${labName} · ${today}</span>
-                    <h1 class="hero-title">${greeting}${displayName ? ', ' + displayName : ''}</h1>
-                    <p class="hero-lead">${activeExp ? `${activeExp} ניסויים בביצוע כרגע.` : 'אין ניסויים בביצוע כרגע.'} ${expiringCount || openSafety ? 'יש פריטים שדורשים את תשומת לבך:' : 'כל המערכות תקינות — המעבדה מוכנה לעבודה.'}</p>
-                    <div class="hero-chips">
-                        ${heroChip('experiments', 'flask', '#60a5fa', activeExp, 'ניסויים פעילים')}
-                        ${heroChip('inventory', 'alert', '#fbbf24', expiringCount, 'חומרים לבדיקת תוקף')}
-                        ${heroChip('safety', 'shield-alert', '#f87171', openSafety, 'אירועי בטיחות פתוחים')}
-                    </div>
-                    <div class="live-strip" aria-live="off">
-                        <span class="ls-item"><span class="dot" data-live-conn></span><span data-live-conn-text>בודק חיבור…</span></span>
-                        <span class="ls-item">${uiIcon('clock')}<span data-live-clock class="mono">--:--:--</span></span>
-                        <span class="ls-item">${uiIcon('refresh')}עדכון אחרון: <span data-live-ago>—</span></span>
-                    </div>
+            <section class="hero-panel" aria-labelledby="labOverviewTitle">
+                <div>
+                    <p class="overview-meta"><bdi>${labName}</bdi><span aria-hidden="true">·</span><bdi>${today}</bdi></p>
+                    <h1 class="hero-title" id="labOverviewTitle">${t('labOverview')}</h1>
+                    <p class="hero-lead">${t('labOverviewCaption')}</p>
                 </div>
-                <div class="petri" aria-hidden="true">
-                    ${cellRing(18, 18, false, cell('0', '50%', 14, '#2dd4bf', 0) + cell('75%', '6%', 10, '#38bdf8', 0.6) + cell('70%', '88%', 12, '#a78bfa', 1.2))}
-                    ${cellRing(40, 11, true, cell('-4px', '40%', 9, '#5eead4', 0.3) + cell('80%', '70%', 11, '#38bdf8', 0.9))}
-                    <span class="nucleus"></span>
+                <div class="overview-state">
+                    <div class="hero-chips">
+                        ${heroChip('experiments', 'flask', activeExp, t('experimentsInProgress'))}
+                        ${heroChip('inventory', 'alert', expiringCount, t('expiryCheckCount'), 'warning')}
+                        ${heroChip('safety', 'shield-alert', openSafety, t('openSafetyCount'), 'danger')}
+                    </div>
+                    <div class="live-strip">
+                        <span class="ls-item"><span class="dot" data-live-conn></span><span data-live-conn-text></span></span>
+                        <span class="ls-item">${uiIcon('clock')}<bdi data-live-clock class="mono">--:--:--</bdi></span>
+                    </div>
                 </div>
             </section>`;
         c.innerHTML = `
             ${hero}
             <div class="stats-grid">
-                ${kpi('experiments', 'flask', '#60a5fa', t('experiments'), experiments.length, activeExp + ' בביצוע')}
-                ${kpi('inventory', 'package', '#2dd4bf', t('inventory'), inventory.length, expiringCount ? expiringCount + ' קרובים לפוג תוקף' : 'אין התראות תוקף')}
-                ${kpi('equipment', 'microscope', '#a78bfa', t('equipment'), equipment.length, brokenEq ? brokenEq + ' בתחזוקה / תקולים' : 'כל הציוד תקין')}
-                ${kpi('orders', 'truck', '#f5b544', t('orders'), orders.length, openOrders + ' פתוחות')}
+                ${kpi('experiments', t('experiments'), experiments.length, activeExp + ' בביצוע')}
+                ${kpi('inventory', t('inventory'), inventory.length, expiringCount ? expiringCount + ' לבדיקה לפי תוקף' : 'אין התראות תוקף')}
+                ${kpi('equipment', t('equipment'), equipment.length, brokenEq ? brokenEq + ' בתחזוקה או תקולים' : 'אין ציוד שמסומן כתקול או בתחזוקה')}
+                ${kpi('orders', t('orders'), orders.length, 'הזמנות פתוחות: ' + openOrders)}
             </div>
             ${expiringCount ? renderInventoryExpiryBanner() : ''}
             <div class="grid grid-2">
@@ -5169,7 +5203,8 @@ function renderContent() {
                         <div class="metric"><span class="metric-label">${t('totalExpenses')}</span><span class="metric-value is-danger">${fmt(totalExpense)} ₪</span></div>
                         <div class="metric"><span class="metric-label">מאזן</span><span class="metric-value">${fmt(totalIncome - totalExpense)} ₪</span></div>
                     </div>
-                    <div class="chart-wrap"><canvas id="dashboardChart" aria-label="גרף סיכום פיננסי"></canvas></div>
+                    <h4 class="chart-caption" id="dashboardChartTitle">${t('recordsByModule')}</h4>
+                    <div class="chart-wrap"><canvas id="dashboardChart" role="img" aria-labelledby="dashboardChartTitle"></canvas></div>
                 </div>
                 ` : ''}
                 <div class="card" style="--i:6;">
@@ -5191,7 +5226,7 @@ function renderContent() {
                 ${renderLiveFeedCard()}
                 ${renderAttentionCard()}
             </div>`;
-        fxAfterDashboardRender(c);
+        updateDashboardIndicators(c);
         setTimeout(() => initCharts('dashboard'), 50);
         return;
     }
@@ -6593,7 +6628,7 @@ let _signupCoveredScreens = [];
 function showBiolabSignup() {
     const screen = document.getElementById('biolabSignupScreen');
     if (!screen) return;
-    // hide the sign-in screen underneath (screens are see-through over the molecule background)
+    // Hide the previous sign-in screen while the sign-up form is open.
     _signupCoveredScreens = ['labCodeScreen', 'loginScreen', 'adminLoginScreen']
         .map(id => document.getElementById(id))
         .filter(el => el && el.style.display !== 'none');
@@ -6774,10 +6809,9 @@ function renderLiveFeedCard() {
     return `
         <div class="card" style="--i:7;">
             <div class="panel-head">
-                <h3 class="panel-title">${uiIcon('activity')} פיד פעילות חי</h3>
-                <span class="live-badge"><span class="live-dot"></span>LIVE</span>
+                <h3 class="panel-title">${uiIcon('activity')} פעילות אחרונה</h3>
             </div>
-            ${items ? `<ul class="feed">${items}</ul>` : `<p class="feed-empty">עדיין אין פעילות רשומה במעבדה. פעולות של הצוות יופיעו כאן בזמן אמת.</p>`}
+            ${items ? `<ul class="feed">${items}</ul>` : `<p class="feed-empty">אין עדיין פעילות רשומה במעבדה</p>`}
         </div>`;
 }
 
@@ -6814,11 +6848,11 @@ function renderAttentionCard() {
         </div>`;
 }
 
-function fxAfterDashboardRender(root) {
-    // pulse KPI tiles whose value changed since the last render
+function updateDashboardIndicators(root) {
+    // Mark values that changed since the last render.
     root.querySelectorAll('.stat-card[data-kpi]').forEach(card => {
         const key = card.getAttribute('data-kpi');
-        const val = card.querySelector('h3')?.getAttribute('data-count');
+        const val = card.dataset.value;
         if (LIVE.prevKpi[key] !== undefined && LIVE.prevKpi[key] !== val) {
             card.classList.add('is-changed');
             setTimeout(() => card.classList.remove('is-changed'), 2200);
@@ -6912,12 +6946,17 @@ function stripLeadingEmoji(text) {
     return String(text || '').replace(/^[\s\u2600-\u27BF\u{1F300}-\u{1FAFF}\uFE0F\u200D]+/u, '').trim();
 }
 
+function setNavOpen(open) {
+    document.body.classList.toggle('nav-open', open);
+    document.querySelector('.nav-toggle')?.setAttribute('aria-expanded', String(open));
+}
+
 function toggleNav() {
-    document.body.classList.toggle('nav-open');
+    setNavOpen(!document.body.classList.contains('nav-open'));
 }
 
 function closeNav() {
-    document.body.classList.remove('nav-open');
+    setNavOpen(false);
 }
 
 function togglePasswordVisibility(inputId, btn) {
@@ -6932,214 +6971,3 @@ function togglePasswordVisibility(inputId, btn) {
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
-
-// ============ FX LAYER (bio-science visuals & motion) ============
-const FX_REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let fxPointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-
-// DNA helix: builds rungs for every .helix[data-rungs] that is still empty
-function hydrateHelices(root) {
-    (root || document).querySelectorAll('.helix[data-rungs]').forEach(h => {
-        if (h.childElementCount) return;
-        const n = parseInt(h.getAttribute('data-rungs'), 10) || 12;
-        h.innerHTML = Array.from({ length: n }, (_, i) => `<span class="rung" style="--i:${i}"></span>`).join('');
-    });
-}
-
-// Count-up for KPI numbers marked with data-count
-function animateCounters(root) {
-    (root || document).querySelectorAll('[data-count]').forEach(el => {
-        const target = parseFloat(el.getAttribute('data-count')) || 0;
-        const suffix = el.getAttribute('data-suffix') || '';
-        const fmt = v => Math.round(v).toLocaleString('he-IL') + suffix;
-        if (FX_REDUCED || target === 0) { el.textContent = fmt(target); return; }
-        const start = performance.now(), dur = 900;
-        const step = now => {
-            const p = Math.min(1, (now - start) / dur);
-            el.textContent = fmt(target * (1 - Math.pow(1 - p, 3)));
-            if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-    });
-}
-
-// Plays the staggered entrance only on navigation, not on every data re-render
-function playEnterFx() {
-    const area = document.getElementById('contentArea');
-    if (!area) return;
-    area.classList.remove('fx-enter');
-    void area.offsetWidth;
-    area.classList.add('fx-enter');
-    clearTimeout(playEnterFx._t);
-    playEnterFx._t = setTimeout(() => area.classList.remove('fx-enter'), 1400);
-    hydrateHelices(area);
-    animateCounters(area);
-}
-
-function updateLivePill() {
-    const pill = document.getElementById('livePill');
-    const txt = document.getElementById('livePillText');
-    if (!pill || !txt) return;
-    pill.classList.toggle('is-offline', !firebaseReady);
-    txt.textContent = firebaseReady ? 'מחובר לענן' : 'לא מחובר';
-}
-
-// Molecular network on the auth screens
-function initBioCanvas() {
-    const canvas = document.getElementById('bioCanvas');
-    if (!canvas || !canvas.getContext) return;
-    const ctx = canvas.getContext('2d');
-    const COLORS = ['45,212,191', '56,189,248', '167,139,250'];
-    let w = 0, h = 0, dpr = 1, nodes = [], rings = [];
-
-    function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = canvas.clientWidth; h = canvas.clientHeight;
-        canvas.width = w * dpr; canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = Math.min(60, Math.round(w * h / 26000));
-        nodes = Array.from({ length: count }, () => ({
-            x: Math.random() * w, y: Math.random() * h,
-            vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-            r: 1.2 + Math.random() * 2.4, c: COLORS[Math.floor(Math.random() * COLORS.length)]
-        }));
-        rings = Array.from({ length: 5 }, () => ({
-            x: Math.random() * w, y: Math.random() * h, s: 16 + Math.random() * 22,
-            a: Math.random() * Math.PI, va: (Math.random() - 0.5) * 0.004,
-            vx: (Math.random() - 0.5) * 0.15, vy: (Math.random() - 0.5) * 0.15
-        }));
-    }
-
-    function hexRing(r) {
-        ctx.beginPath();
-        for (let k = 0; k < 6; k++) {
-            const ang = r.a + k * Math.PI / 3;
-            const px = r.x + Math.cos(ang) * r.s, py = r.y + Math.sin(ang) * r.s;
-            k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
-        }
-        ctx.closePath();
-        ctx.strokeStyle = 'rgba(94,234,212,0.16)';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-        // inner aromatic circle
-        ctx.beginPath();
-        ctx.arc(r.x, r.y, r.s * 0.55, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(167,139,250,0.10)';
-        ctx.stroke();
-    }
-
-    function frame() {
-        const dash = document.getElementById('dashboardScreen');
-        const hidden = dash && dash.classList.contains('active');
-        canvas.style.opacity = hidden ? '0' : '0.6';
-        if (hidden || document.hidden) { requestAnimationFrame(frame); return; }
-
-        const g = ctx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, '#05080f'); g.addColorStop(1, '#0a1220');
-        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-
-        rings.forEach(r => {
-            if (!FX_REDUCED) { r.a += r.va; r.x += r.vx; r.y += r.vy; }
-            if (r.x < -40) r.x = w + 40; if (r.x > w + 40) r.x = -40;
-            if (r.y < -40) r.y = h + 40; if (r.y > h + 40) r.y = -40;
-            hexRing(r);
-        });
-
-        const LINK = 130;
-        for (let i = 0; i < nodes.length; i++) {
-            const a = nodes[i];
-            if (!FX_REDUCED) {
-                a.x += a.vx; a.y += a.vy;
-                if (a.x < 0 || a.x > w) a.vx *= -1;
-                if (a.y < 0 || a.y > h) a.vy *= -1;
-                const dxm = fxPointer.x - a.x, dym = fxPointer.y - a.y, dm = Math.hypot(dxm, dym);
-                if (dm < 180 && dm > 1) { a.x += dxm / dm * 0.25; a.y += dym / dm * 0.25; }
-            }
-            for (let j = i + 1; j < nodes.length; j++) {
-                const b = nodes[j];
-                const d = Math.hypot(a.x - b.x, a.y - b.y);
-                if (d < LINK) {
-                    ctx.strokeStyle = `rgba(${a.c},${(1 - d / LINK) * 0.22})`;
-                    ctx.lineWidth = 1;
-                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-                }
-            }
-            const dm = Math.hypot(fxPointer.x - a.x, fxPointer.y - a.y);
-            if (dm < 160) {
-                ctx.strokeStyle = `rgba(94,234,212,${(1 - dm / 160) * 0.45})`;
-                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(fxPointer.x, fxPointer.y); ctx.stroke();
-            }
-            ctx.beginPath();
-            ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${a.c},0.85)`;
-            ctx.shadowColor = `rgba(${a.c},0.9)`; ctx.shadowBlur = 8;
-            ctx.fill();
-            ctx.shadowBlur = 0;
-        }
-        if (!FX_REDUCED) requestAnimationFrame(frame);
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-    requestAnimationFrame(frame);
-    if (FX_REDUCED) setInterval(() => requestAnimationFrame(frame), 1000);
-}
-
-// Ripple on press
-document.addEventListener('pointerdown', e => {
-    const btn = e.target.closest('.btn-primary, .btn-login, .btn-add, .btn-admin, .btn-refresh, .chip-btn, .filter-chip, .menu-item, .login-tab, .btn-confirm, .hero-chip');
-    if (!btn || FX_REDUCED) return;
-    const rect = btn.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height) * 2;
-    const span = document.createElement('span');
-    span.className = 'fx-ripple';
-    span.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size / 2}px;top:${e.clientY - rect.top - size / 2}px;`;
-    if (getComputedStyle(btn).position === 'static') btn.style.position = 'relative';
-    btn.style.overflow = 'hidden';
-    btn.appendChild(span);
-    setTimeout(() => span.remove(), 650);
-}, { passive: true });
-
-// Cursor spotlight + pointer tracking for the molecule field
-document.addEventListener('pointermove', e => {
-    fxPointer = { x: e.clientX, y: e.clientY };
-    const el = e.target.closest && e.target.closest('.item-card, .stat-card, .content-area .card');
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-}, { passive: true });
-
-// Theme switch with a circular reveal from the pointer
-const _plainToggleTheme = toggleTheme;
-toggleTheme = function () {
-    if (!document.startViewTransition || FX_REDUCED) return _plainToggleTheme();
-    const { x, y } = fxPointer;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const t = document.startViewTransition(() => {
-        _plainToggleTheme();
-        if (currentTab === 'dashboard' && typeof initCharts === 'function') initCharts('dashboard');
-    });
-    t.ready.then(() => {
-        document.documentElement.animate(
-            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-            { duration: 650, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
-        );
-    }).catch(() => { });
-};
-
-// Boot
-document.addEventListener('DOMContentLoaded', () => {
-    hydrateHelices(document);
-    initBioCanvas();
-    // never keep the splash longer than 3.5s, even if a CDN is slow
-    setTimeout(() => { const s = document.getElementById('bootSplash'); if (s) { s.classList.add('is-done'); setTimeout(() => s.remove(), 600); } }, 1500);
-});
-window.addEventListener('load', () => {
-    const splash = document.getElementById('bootSplash');
-    if (!splash) return;
-    setTimeout(() => {
-        splash.classList.add('is-done');
-        setTimeout(() => splash.remove(), 600);
-    }, FX_REDUCED ? 0 : 250);
-});
